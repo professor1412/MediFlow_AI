@@ -1,0 +1,26 @@
+{
+  "invoice_number": "INV-2026-1023",
+  "facility": "St. Marian Regional Medical Center",
+  "statement_type": "Hospital Bill — Statement of Account",
+  "patient_id": "P1023",
+  "patient_name": "Grace Bennett",
+  "issue_date": "2026-06-14",
+  "due_date": "2026-07-14",
+  "currency": "USD",
+  "line_items": [
+    { "code": "ROOM-WARD",  "description": "Ward bed (4 nights)",              "qty": 4,  "unit_price": 350.00, "total": 1400.00 },
+    { "code": "PHARM-METF", "description": "Metformin 500 mg, 60 tablets",      "qty": 60, "unit_price": 0.10,   "total": 6.00 },
+    { "code": "PHARM-LISI", "description": "Lisinopril 10 mg, 30 tablets",      "qty": 30, "unit_price": 0.12,   "total": 3.60 },
+    { "code": "PHARM-ATOR", "description": "Atorvastatin 20 mg, 30 tablets",    "qty": 30, "unit_price": 0.20,   "total": 6.00 },
+    { "code": "PHARM-ASA",  "description": "Aspirin 81 mg, 30 tablets",         "qty": 30, "unit_price": 0.05,   "total": 1.50 },
+    { "code": "LAB-PANEL",  "description": "Metabolic and lipid panel",         "qty": 1,  "unit_price": 95.00,  "total": 95.00 },
+    { "code": "DIAG-EKG",   "description": "Electrocardiogram (12-lead)",        "qty": 1,  "unit_price": 120.00, "total": 120.00 },
+    { "code": "PROF-MD",    "description": "Attending physician fee",           "qty": 1,  "unit_price": 600.00, "total": 600.00 }
+  ],
+  "subtotal": 2232.10,
+  "tax": 178.57,
+  "total_due": 2410.67,
+  "payment_status": "PAID",
+  "payment_method": "Insurance",
+  "notes": "Thank you for your payment. This receipt confirms the above charges have been settled in full."
+}

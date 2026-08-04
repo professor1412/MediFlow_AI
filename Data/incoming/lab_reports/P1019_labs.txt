@@ -1,0 +1,48 @@
+========================================================================
+          RIVERSIDE GENERAL HOSPITAL - CLINICAL LABORATORY
+                    Department of Pathology
+        1200 Maple Avenue, Springfield  |  (555) 018-4400
+========================================================================
+
+LABORATORY RESULTS REPORT
+
+Patient Name : Thomas Wright
+Patient ID   : P1019
+Date of Birth: 1972-06-15
+Sex          : M
+Ordering MD  : Dr. A. Patel, General Medicine
+Collected    : 2026-07-28 07:15
+Reported     : 2026-07-28 14:02
+Specimen     : Serum / Whole blood
+Accession #  : LAB-2026-0728-1019
+
+------------------------------------------------------------------------
+TEST                     RESULT        UNITS        REF. RANGE      FLAG
+------------------------------------------------------------------------
+Hemoglobin A1c           6.9           %            4.0 - 5.6       HIGH
+  Comment: Improved from prior 7.4%. Continue Metformin;
+           recheck HbA1c in 3 months.
+
+LDL Cholesterol          118           mg/dL        < 100           HIGH
+  Comment: Continue statin therapy (Atorvastatin 20 mg QHS).
+
+Fasting Glucose          128           mg/dL        70 - 99         HIGH
+Total Cholesterol        184           mg/dL        < 200           NORMAL
+HDL Cholesterol          44            mg/dL        > 40            NORMAL
+Triglycerides            152           mg/dL        < 150           HIGH
+Sodium                   139           mmol/L       135 - 145       NORMAL
+Potassium                4.3           mmol/L       3.5 - 5.1       NORMAL
+Creatinine               0.98          mg/dL        0.7 - 1.3       NORMAL
+eGFR                     > 60          mL/min       > 60            NORMAL
+------------------------------------------------------------------------
+
+CLINICAL NOTES:
+Type 2 Diabetes Mellitus (E11.9) and Essential Hypertension (I10).
+Glycemic control improving on current regimen. Abnormal values
+addressed in discharge plan; endocrinology follow-up within 30 days.
+
+Verified by: R. Nguyen, MLS(ASCP)
+Electronically signed: 2026-07-28 14:02
+========================================================================
+                        END OF REPORT
+========================================================================

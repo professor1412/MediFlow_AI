@@ -1,0 +1,25 @@
+{
+  "invoice_number": "INV-2026-1019",
+  "facility": "St. Marian Regional Medical Center",
+  "statement_type": "Hospital Bill — Statement of Account",
+  "patient_id": "P1019",
+  "patient_name": "Thomas Wright",
+  "issue_date": "2026-05-29",
+  "due_date": "2026-06-28",
+  "currency": "USD",
+  "line_items": [
+    { "code": "ROOM-WARD",  "description": "Ward bed (3 nights)",              "qty": 3,  "unit_price": 350.00, "total": 1050.00 },
+    { "code": "PHARM-METF", "description": "Metformin 500 mg, 60 tablets",      "qty": 60, "unit_price": 0.10,   "total": 6.00 },
+    { "code": "PHARM-LISI", "description": "Lisinopril 10 mg, 30 tablets",      "qty": 30, "unit_price": 0.12,   "total": 3.60 },
+    { "code": "PHARM-ATOR", "description": "Atorvastatin 20 mg, 30 tablets",    "qty": 30, "unit_price": 0.20,   "total": 6.00 },
+    { "code": "PHARM-ASA",  "description": "Aspirin 81 mg, 30 tablets",         "qty": 30, "unit_price": 0.05,   "total": 1.50 },
+    { "code": "LAB-PANEL",  "description": "Metabolic and lipid panel",         "qty": 1,  "unit_price": 95.00,  "total": 95.00 },
+    { "code": "PROF-MD",    "description": "Attending physician fee",           "qty": 1,  "unit_price": 600.00, "total": 600.00 }
+  ],
+  "subtotal": 1762.10,
+  "tax": 140.97,
+  "total_due": 1903.07,
+  "payment_status": "PAID",
+  "payment_method": "Insurance",
+  "notes": "Thank you for your payment. This receipt confirms the above charges have been settled in full."
+}

@@ -1,0 +1,38 @@
+============================================================
+ACADEMISCH ZIEKENHUIS ROTTERDAM  —  LABORATORIUMRAPPORT
+============================================================
+
+Uitvoerend lab:         Klinisch Lab AZ Rotterdam
+Accreditatie:           CCKL / ISO 15189 #NL-1022
+Patient ID:             P1022
+Patient Name:           Daan Bakker
+Date of Birth:          1969-08-21
+Sex:                    Male
+Ordering Physician:     Dr. K. de Boer, Interne Geneeskunde
+Specimen Collected:     2026-07-25
+Reported:               2026-07-25
+Report Language:        Dutch (Nederlands)
+
+------------------------------------------------------------
+LABORATORY RESULTS (LABORATORIUMUITSLAGEN)
+------------------------------------------------------------
+Test             | Result | Units  | Reference Range | Flag
+CRP              | 42     | mg/L   | < 5             | * see note
+Leukocyten       | 9.4    | x10^9/L| 4.0 - 11.0      | NORMAAL
+Hemoglobine      | 8.9    | mmol/L | 8.5 - 11.0      | NORMAAL
+Natrium          | 139    | mmol/L | 135 - 145       | NORMAAL
+Kalium           | 4.1    | mmol/L | 3.5 - 5.1       | NORMAAL
+Kreatinine       | 88     | umol/L | 64 - 104        | NORMAAL
+
+------------------------------------------------------------
+ABNORMAL LAB FINDINGS (AFWIJKENDE BEVINDINGEN)
+------------------------------------------------------------
+Geen onopgeloste afwijkende waarden.
+(No unresolved abnormal values.)
+* CRP 42 mg/L licht verhoogd maar dalend bij herstellende
+  pneumonie (J18.9); niet als afwijkend gemarkeerd.
+
+Geverifieerd door: S. Willems, Analist
+============================================================
+Einde Rapport — AZ Rotterdam
+============================================================

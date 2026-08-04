@@ -1,0 +1,87 @@
+# =============================================================================
+#  agent_config.yaml
+#  Agent / framework / port / MCP-primitive wiring (spec Tables 6 & 10).
+# =============================================================================
+
+shared_secret_header: X-Agent-Auth-Token
+
+mcp_servers:
+  primary:
+    name: Clinical Tools Server
+    port: 8200
+    transport_path: /clinicaltools
+    framework: FastMCP
+    primitives: [Tools, Resources, Prompts, Sampling, Elicitation, Roots]
+  secondary:
+    name: Analytics Server
+    port: 8201
+    transport_path: /analyticstools
+    framework: FastMCP
+    primitives: [Tools]
+
+mock_ehr:
+  port: 8050
+  framework: FastAPI
+  base_url: http://127.0.0.1:8050
+
+agents:
+  discharge_monitor_agent:
+    framework: Google ADK
+    port: 8103
+    a2a_mode: non-streaming
+    mcp_primitives: [Tools, Roots]
+  clinical_extractor_agent:
+    framework: LangGraph
+    port: 8100
+    a2a_mode: non-streaming
+    mcp_primitives: [Tools, Resources, Prompts]
+  clinical_normalizer_agent:
+    framework: LangGraph
+    port: 8102
+    a2a_mode: non-streaming
+    mcp_primitives: [Tools, Sampling, Prompts]
+  clinical_validation_agent:
+    framework: LangGraph
+    port: 8101
+    a2a_mode: non-streaming
+    mcp_primitives: [Tools, Elicitation, Resources]
+  discharge_summary_generator:
+    framework: Google ADK
+    port: 8104
+    a2a_mode: streaming
+    mcp_primitives: [Tools, Prompts]
+  clinical_rag_qa_agent:
+    framework: Agno
+    port: 8105
+    a2a_mode: streaming
+    mcp_primitives: [MultiMCPTools, Prompts]
+  host_orchestrator:
+    framework: Google ADK
+    port: 8083
+    a2a_mode: client
+    ui: gradio
+
+dashboard:
+  framework: Streamlit
+  port: 8501
+  pages: [Document Viewer, Validation Report, HITL Corrections,
+          RAG Q&A, Discharge Summary]
+
+llm:
+  gateway: LiteLLM
+  primary: bedrock/amazon.nova-lite-v1:0
+  fallback: cohere/command-r-plus
+  embeddings: sentence-transformers/all-MiniLM-L6-v2
+  model_hints:
+    multilingual: bedrock/amazon.nova-lite-v1:0
+    english: cohere/command-r-plus
+
+observability:
+  backend: LangFuse
+  local_trace_log: data/reports/langfuse_traces.jsonl
+
+rag:
+  vector_db: FAISS
+  store_path: data/vector_db
+  roles: [Indexing, Retrieval, Augmentation, Generation, Reflection]
+  session_db: data/sessions

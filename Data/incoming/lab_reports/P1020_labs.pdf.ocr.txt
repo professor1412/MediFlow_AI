@@ -1,0 +1,38 @@
+============================================================
+HOSPITAL UNIVERSITARIO SANTA MARIA  —  INFORME DE LABORATORIO
+============================================================
+
+Laboratorio ejecutor:   Lab. Clinico H.U. Santa Maria
+Acreditacion:           ENAC / ISO 15189 #ES-1020
+Patient ID:             P1020
+Patient Name:           Diego Morales
+Date of Birth:          1968-02-10
+Sex:                    Male
+Ordering Physician:     Dr. R. Fernandez, Medicina Interna
+Specimen Collected:     2026-07-26
+Reported:               2026-07-26
+Report Language:        Spanish (Espanol)
+
+------------------------------------------------------------
+LABORATORY RESULTS (RESULTADOS DE LABORATORIO)
+------------------------------------------------------------
+Test             | Result | Units | Reference Range | Flag
+HbA1c            | 5.5    | %     | 4.0 - 5.6       | NORMAL
+LDL Cholesterol  | 94     | mg/dL | < 100           | NORMAL
+Glucosa ayunas   | 96     | mg/dL | 70 - 99         | NORMAL
+Colesterol total | 178    | mg/dL | < 200           | NORMAL
+Sodio            | 140    | mmol/L| 135 - 145       | NORMAL
+Potasio          | 4.2    | mmol/L| 3.5 - 5.1       | NORMAL
+Creatinina       | 0.92   | mg/dL | 0.7 - 1.3       | NORMAL
+
+------------------------------------------------------------
+ABNORMAL LAB FINDINGS (HALLAZGOS ANORMALES)
+------------------------------------------------------------
+Ninguno. Todos los valores dentro de limites normales.
+(None. All values within normal limits.)
+Diabetes tipo 2 (E11.9) e Hipertension (I10).
+
+Verificado por: L. Gomez, Tecnico de Laboratorio
+============================================================
+Fin del Informe — H.U. Santa Maria
+============================================================

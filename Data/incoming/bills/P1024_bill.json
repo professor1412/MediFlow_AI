@@ -1,0 +1,25 @@
+{
+  "invoice_number": "FACT-2026-1024",
+  "facility": "Sint Marianus Regionaal Medisch Centrum",
+  "statement_type": "Ziekenhuisrekening — Kostenoverzicht",
+  "patient_id": "P1024",
+  "patient_name": "Bram de Vries",
+  "issue_date": "2026-06-13",
+  "due_date": "2026-07-13",
+  "currency": "EUR",
+  "line_items": [
+    { "code": "ROOM-WARD",  "description": "Verpleegafdeling bed (4 nachten)",  "qty": 4,  "unit_price": 360.00, "total": 1440.00 },
+    { "code": "PHARM-AMOX", "description": "Amoxicilline 500 mg, 21 capsules",   "qty": 21, "unit_price": 0.50,   "total": 10.50 },
+    { "code": "PHARM-PARA", "description": "Paracetamol 500 mg, 20 tabletten",   "qty": 20, "unit_price": 0.15,   "total": 3.00 },
+    { "code": "RAD-CXR",    "description": "Röntgenfoto van de borstkas",        "qty": 1,  "unit_price": 210.00, "total": 210.00 },
+    { "code": "LAB-PANEL",  "description": "Bloedonderzoek + CRP",               "qty": 1,  "unit_price": 60.00,  "total": 60.00 },
+    { "code": "PROF-MD",    "description": "Honorarium behandelend arts",        "qty": 1,  "unit_price": 620.00, "total": 620.00 }
+  ],
+  "subtotal": 2343.50,
+  "tax": 187.48,
+  "total_due": 2530.98,
+  "payment_status": "BETAALD",
+  "payment_status_en": "PAID",
+  "payment_method": "Zorgverzekering + eigen risico (Insurance + deductible)",
+  "notes": "Hartelijk dank voor uw betaling. Deze kwitantie bevestigt dat de bovenstaande bedragen volledig zijn voldaan."
+}

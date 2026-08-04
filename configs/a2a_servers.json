@@ -1,0 +1,8 @@
+{
+  "discharge_monitor_agent": "http://127.0.0.1:8103",
+  "clinical_extractor_agent": "http://127.0.0.1:8100",
+  "clinical_normalizer_agent": "http://127.0.0.1:8102",
+  "clinical_validation_agent": "http://127.0.0.1:8101",
+  "discharge_summary_generator": "http://127.0.0.1:8104",
+  "clinical_rag_qa_agent": "http://127.0.0.1:8105"
+}

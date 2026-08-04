@@ -1,0 +1,24 @@
+Lakeside Family Clinic — Laboratory Report
+CLIA #34D0091023
+
+Patient ID: P1023
+Patient Name: Grace Bennett
+Date of Birth: 1979-04-18    Sex: Female
+Ordering Physician: Dr. H. Foster
+Specimen Collected: 2026-07-27
+Reported: 2026-07-28    Language: English
+
+---- Laboratory Results ----
+HbA1c ............ 5.4 %      (4.0-5.6)   normal
+LDL Cholesterol .. 92 mg/dL   (<100)      normal
+Fasting Glucose .. 94 mg/dL   (70-99)     normal
+Sodium ........... 141 mmol/L (135-145)   normal
+Potassium ........ 4.3 mmol/L (3.5-5.1)   normal
+Creatinine ....... 0.9 mg/dL  (0.7-1.3)   normal
+
+---- Abnormal Lab Findings ----
+None. All values within normal limits.
+T2DM (E11.9) + HTN (I10).
+
+Verified: J. Reyes, MLT
+End of Report — Lakeside Family Clinic

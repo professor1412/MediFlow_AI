@@ -1,0 +1,10 @@
+{
+  "clinicaltools": {
+    "transport": "streamable_http",
+    "url": "http://127.0.0.1:8200/clinicaltools"
+  },
+  "analyticstools": {
+    "transport": "streamable_http",
+    "url": "http://127.0.0.1:8201/analyticstools"
+  }
+}

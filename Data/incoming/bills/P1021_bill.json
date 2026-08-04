@@ -1,0 +1,25 @@
+{
+  "invoice_number": "FACT-2026-1021",
+  "facility": "सेंट मैरियन क्षेत्रीय चिकित्सा केंद्र (St. Marian Regional Medical Center)",
+  "statement_type": "अस्पताल बिल — खाता विवरण (Hospital Bill — Statement of Account)",
+  "patient_id": "P1021",
+  "patient_name": "रोहन गुप्ता (Rohan Gupta)",
+  "issue_date": "2026-05-29",
+  "due_date": "2026-06-28",
+  "currency": "INR",
+  "line_items": [
+    { "code": "ROOM-WARD",  "description": "वार्ड बेड (4 रातें) / Ward bed (4 nights)",        "qty": 4,  "unit_price": 3000.00, "total": 12000.00 },
+    { "code": "PHARM-METF", "description": "Metformin 500 mg, 60 गोलियाँ",                    "qty": 60, "unit_price": 8.00,    "total": 480.00 },
+    { "code": "PHARM-AMLO", "description": "Amlodipine 5 mg, 30 गोलियाँ",                     "qty": 30, "unit_price": 6.00,    "total": 180.00 },
+    { "code": "PHARM-ATOR", "description": "Atorvastatin 20 mg, 30 गोलियाँ",                  "qty": 30, "unit_price": 15.00,   "total": 450.00 },
+    { "code": "LAB-PANEL",  "description": "चयापचय एवं लिपिड पैनल / Metabolic & lipid panel", "qty": 1,  "unit_price": 1200.00, "total": 1200.00 },
+    { "code": "PROF-MD",    "description": "उपस्थित चिकित्सक शुल्क / Attending physician fee", "qty": 1,  "unit_price": 5000.00, "total": 5000.00 }
+  ],
+  "subtotal": 19310.00,
+  "tax": 1544.80,
+  "total_due": 20854.80,
+  "payment_status": "अवैतनिक (UNPAID)",
+  "payment_status_en": "UNPAID",
+  "payment_method": null,
+  "notes": "कृपया देय तिथि तक भुगतान करें। यह राशि अभी बकाया है। (Balance outstanding — please remit payment by the due date.)"
+}

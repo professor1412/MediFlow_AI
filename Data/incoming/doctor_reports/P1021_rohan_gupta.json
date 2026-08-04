@@ -1,0 +1,41 @@
+{
+  "document_type": "discharge_summary",
+  "language_of_record": "Hindi (हिन्दी)",
+  "facility": "सेंट मैरियन क्षेत्रीय चिकित्सा केंद्र (St. Marian Regional Medical Center)",
+  "patient_id": "P1021",
+  "patient_name": "रोहन गुप्ता (Rohan Gupta)",
+  "date_of_birth": "1968-03-12",
+  "sex": "Male (पुरुष)",
+  "gender": "Male (पुरुष)",
+  "age": 58,
+  "address": null,
+  "admission_date": "2026-05-25",
+  "discharge_date": "2026-05-29",
+  "ward": "3B",
+  "bed_no": "12",
+  "service_line": "जनरल मेडिसिन (General Medicine)",
+  "attending_physician": "डॉ. एस. मेहता, एम.डी. (Dr. S. Mehta, MD)",
+  "consulting_doctors": "डॉ. अय्यर (एंडोक्रिनोलॉजी); डॉ. मेहता (प्राथमिक देखभाल)",
+  "discharge_ok": "YES (हाँ)",
+  "discharge_diagnosis": [
+    { "sl_no": 1, "description": "टाइप 2 मधुमेह मेलिटस (Type 2 Diabetes Mellitus)", "icd10": "E11.9" },
+    { "sl_no": 2, "description": "आवश्यक उच्च रक्तचाप (Essential Hypertension)", "icd10": "I10" }
+  ],
+  "allergies": [
+    "पेनिसिलिन (Penicillin) — प्रलेखित दाने / documented rash"
+  ],
+  "discharge_prescriptions": [
+    { "sl_no": 1, "medicine_name": "Metformin (मेटफॉर्मिन)",   "strength": "500 mg", "dosage": "1 गोली", "frequency": "BID", "route": "ORAL", "period": "30 दिन", "remarks": "भोजन के साथ / with meals",        "total_qty": 60 },
+    { "sl_no": 2, "medicine_name": "Amlodipine (अमलोडिपिन)",   "strength": "5 mg",   "dosage": "1 गोली", "frequency": "QD",  "route": "ORAL", "period": "30 दिन", "remarks": "रक्तचाप की निगरानी करें / monitor BP", "total_qty": 30 },
+    { "sl_no": 3, "medicine_name": "Atorvastatin (एटोरवास्टेटिन)", "strength": "20 mg", "dosage": "1 गोली", "frequency": "QHS", "route": "ORAL", "period": "30 दिन", "remarks": "रात को सोते समय / at bedtime",     "total_qty": 30 }
+  ],
+  "followup_appointment": [],
+  "discharge_instructions": [
+    "मधुमेह आहार जारी रखें और सप्ताह में 5 बार 30 मिनट टहलें।",
+    "प्रतिदिन रक्तचाप और रक्त शर्करा की स्वयं निगरानी करें; रीडिंग दर्ज करें।",
+    "सभी दवाइयाँ ठीक वैसे ही लें जैसा निर्धारित किया गया है।",
+    "सीने में दर्द, गंभीर सांस फूलने या शर्करा > 300 होने पर आपातकालीन विभाग लौटें।",
+    "छुट्टी के समय सभी दवाइयों के लिए फार्मासिस्ट परामर्श पूर्ण किया गया।"
+  ],
+  "generated": "2026-05-29 10:15 IST"
+}

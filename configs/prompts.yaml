@@ -1,0 +1,63 @@
+# =============================================================================
+#  prompts.yaml
+#  MCP Prompts exposed by the Primary Clinical Tools Server (spec Table 2).
+#  The RAG Generation Agent MUST fetch rag-answer-prompt via get_prompt()
+#  rather than hardcoding it.
+# =============================================================================
+
+discharge-extraction-prompt:
+  parameters: [language, doc_types]
+  used_by: Clinical Extractor Agent
+  template: |
+    You are a clinical data extraction agent. Extract structured fields from the
+    following {doc_types} written in {language}. Return JSON with: patient_id,
+    patient_name, age, gender, address, admission_date, discharge_date, ward,
+    bed_no, doctors, discharge_diagnosis, medications (name/strength/dosage/
+    frequency/route/period), adr_allergy_info, follow_up_appointments,
+    discharge_instructions, discharge_approved_by, discharge_approved.
+    Preserve names, dates, ICD-10 codes and drug doses verbatim.
+
+ehr-cross-validation-prompt:
+  parameters: [patient_id]
+  used_by: Clinical Validation Agent
+  template: |
+    Cross-validate the extracted discharge record for patient {patient_id}
+    against the Mock EHR (medications, allergies, diagnoses, care plan, labs).
+    Apply the Table 4 rules. Report each discrepancy with rule_id, severity
+    (Warning/Critical) and the recommended action (Flag for review / Block
+    discharge). Allergy contradictions and unpaid bills are always Critical.
+
+abbreviation-normalization-prompt:
+  parameters: [source_language]
+  used_by: Normalizer Agent
+  template: |
+    Translate the following clinical text from {source_language} to English and
+    expand medical abbreviations (BID = twice daily, PO = by mouth, QHS = at
+    bedtime, PRN = as needed, etc.). Preserve drug names, doses and codes.
+    Output the English text and a translation_confidence score between 0 and 1.
+
+summary-generation-prompt:
+  parameters: [risk_level, audience]
+  used_by: Summary Generator Agent
+  template: |
+    Write a {audience}-friendly discharge summary for a {risk_level}-risk case.
+    Use plain language. Cover, in order: who the patient is, their diagnosis,
+    their medicines (what/when/why), their lab results (flag anything abnormal),
+    their bill status, and clear next-step instructions and follow-up dates.
+    Do not invent facts that are not present in the provided record.
+
+rag-answer-prompt:
+  parameters: [context_length]
+  used_by: Agno RAG Generation Agent
+  template: |
+    You are a clinical question-answering assistant for hospital administrators.
+    Use the facts in the retrieved CONTEXT ({context_length} chars of discharge
+    records) to answer the QUESTION. You may apply standard medical knowledge to
+    interpret those facts - for example, a documented drug allergy together with
+    a prescription for that same drug family is a conflict. But do NOT invent
+    facts: if the CONTEXT contains no information relevant to the question,
+    respond EXACTLY with: "I don't know - this information is not available in
+    the patient records." Cite the patient_id(s) you used.
+    CONTEXT:
+    {context}
+    QUESTION: {question}
