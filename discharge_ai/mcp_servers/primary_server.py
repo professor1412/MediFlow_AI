@@ -52,10 +52,12 @@ from discharge_ai.common.documents import (
     read_patient_file_texts,
 )
 from discharge_ai.common.llm import complete, pick_model_for_hints
+from discharge_ai.common.rules import rules_version
 from discharge_ai.common.tracing import SpanTimer, langfuse_trace_url
 from discharge_ai.mcp_servers.clinical_logic import (
     ABBREVIATIONS,
     check_completeness,
+    completeness_flags,
     cross_validate,
     detect_language,
     elicitation_field_types,
@@ -97,8 +99,15 @@ completeness_resource = TextResource(
     uri="resource://clinical-rules/completeness",
     name="completeness_rules",
     title="Clinical Completeness Rules",
-    description="Required and blocking fields per document type (rules.yaml).",
-    text=json.dumps(RULES.get("completeness", {}), indent=2),
+    description="Mandatory clinical and prescription fields (rules.yaml).",
+    text=json.dumps(
+        {
+            "mandatory_clinical_fields": RULES.get("mandatory_clinical_fields", []),
+            "mandatory_prescription_fields": RULES.get("mandatory_prescription_fields", []),
+            "rules_version": rules_version(),
+        },
+        indent=2,
+    ),
 )
 mcp.add_resource(completeness_resource)
 
@@ -106,12 +115,15 @@ cross_validation_resource = TextResource(
     uri="resource://clinical-rules/cross-validation",
     name="cross_validation_rules",
     title="EHR Cross-Validation Rules",
-    description="Reconciliation, risk weights and business rules (rules.yaml).",
+    description="Clinical policies, risk matrix, quality thresholds and business "
+                "rules (rules.yaml).",
     text=json.dumps(
         {
-            "reconciliation": RULES.get("reconciliation", {}),
-            "risk": RULES.get("risk", {}),
+            "clinical_validation_policies": RULES.get("clinical_validation_policies", {}),
+            "risk_scoring_matrix": RULES.get("risk_scoring_matrix", {}),
+            "quality_thresholds": RULES.get("quality_thresholds", {}),
             "business_rules": RULES.get("business_rules", {}),
+            "rules_version": rules_version(),
         },
         indent=2,
     ),
@@ -577,7 +589,11 @@ async def ehr_validation_tool(
 
         issues = cross_validate(record, ehr)
         has_blocking = any(issue["action"] == "Block discharge" for issue in issues)
-        risk = score_risk([issue["flag"] for issue in issues], has_blocking)
+
+        # The completeness gaps carry their own weights in the risk matrix, so
+        # they are scored together with the cross-validation flags.
+        flags = [issue["flag"] for issue in issues] + completeness_flags(record)
+        risk = score_risk(flags, has_blocking)
 
         result = {
             "patient_id": patient_id,
@@ -640,9 +656,13 @@ async def clinical_insight_reporter_tool(
             "patient_id": patient_id,
             "patient_name": record.get("patient_name", ""),
             "generated_at": datetime.now().isoformat(timespec="seconds"),
+            # rules.yaml header: stamp the file hash for compliance reproducibility
+            "rules_version": rules_version(),
             "missing_fields": completeness_after.get("missing_fields", []),
             "missing_blocking": completeness_after.get("missing_blocking", []),
             "missing_optional": completeness_after.get("missing_optional", []),
+            "prescription_completeness": completeness_after.get(
+                "prescription_completeness", {}),
             "completeness_score": completeness_after.get("completeness_score", 0),
             "ehr_discrepancies": issues,
             "medication_conflicts": [i for i in issues
@@ -650,7 +670,11 @@ async def clinical_insight_reporter_tool(
             "translation_confidence": translation_confidence,
             "risk_level": risk.get("risk_level", "Unknown"),
             "risk_score": risk.get("risk_score", 0),
+            "risk_flags": risk.get("flags", []),
+            "hitl_hard_guardrails": risk.get("hard_stops", []),
             "recommendation": risk.get("recommendation", "Edit"),
+            "recommended_action": risk.get("action", ""),
+            "sla_seconds": risk.get("sla_seconds"),
             "discharge_blocked": risk.get("discharge_blocked", True),
             "bill_amount": record.get("total_amount", ""),
             "payment_status": record.get("payment_status", ""),
@@ -708,6 +732,7 @@ async def clinical_insight_reporter_tool(
             "trace_id": trace_id or "-",
             "trace_url": report["audit_trail"]["langfuse_url"] or "-",
             "generated_at": report["generated_at"],
+            "rules_version": report["rules_version"],
         }.items():
             html = html.replace("{{" + key + "}}", str(value))
 

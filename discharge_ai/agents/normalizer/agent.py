@@ -27,13 +27,12 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from rich import print as cprint
 
-from discharge_ai.common.config import load_rules
 from discharge_ai.common.mcp_client import call_mcp_tool, get_mcp_prompt, read_mcp_resource
+from discharge_ai.common.rules import TRANSLATION_CONFIDENCE_MIN
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
 from discharge_ai.mcp_servers.clinical_logic import detect_language
 
-RULES = load_rules()
-MIN_CONFIDENCE = RULES.get("translation", {}).get("min_confidence", 0.85)
+MIN_CONFIDENCE = TRANSLATION_CONFIDENCE_MIN
 
 
 class NormalizerState(TypedDict):
@@ -127,11 +126,17 @@ async def expand_node(state: NormalizerState) -> dict:
 
 
 def confidence_gate_node(state: NormalizerState) -> dict:
-    """rules.yaml: a translation below min_confidence is never auto-approved."""
+    """
+    rules.yaml -> quality_thresholds.translation_confidence_min: a translation
+    below the threshold is never auto-approved. Two flags are raised: the scored
+    one (`low_translation_confidence`) and the hard guardrail
+    (`translation_confidence_below_threshold`) that forces HITL on its own.
+    """
     flags = list(state.get("flags", []))
     if state["source_language"] != "en" and \
             state["translation_confidence"] < MIN_CONFIDENCE:
-        flags.append("low_translation_confidence")
+        flags += ["low_translation_confidence",
+                  "translation_confidence_below_threshold"]
         cprint(f"[bright_yellow]Normalizer: confidence "
                f"{state['translation_confidence']} < {MIN_CONFIDENCE} -> flagged"
                f"[/bright_yellow]")

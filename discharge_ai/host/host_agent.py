@@ -25,6 +25,7 @@ from rich import print as cprint
 
 from discharge_ai.agents.a2a_common import fetch_agent_card, send_message, send_message_streaming
 from discharge_ai.common.config import load_a2a_servers
+from discharge_ai.common.hitl import summary_release_gate
 from discharge_ai.common.llm import llmADK
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
 
@@ -206,11 +207,12 @@ class HostAgent:
                 "report": validation.get("report", {}),
             }
 
-            # 5. Summary: only for cases that are not blocked
-            blocked = bool(validation.get("risk", {}).get("discharge_blocked", True))
+            # 5. Summary: only for cases the release gate lets through
+            # (not blocked, and never after a reviewer rejected the case)
+            gate = summary_release_gate(patient_id, validation.get("risk", {}))
+            blocked = not gate["allowed"]
             if blocked:
-                steps["summary"] = {"generated": False,
-                                    "reason": "discharge blocked - HITL review required"}
+                steps["summary"] = {"generated": False, "reason": gate["reason"]}
             else:
                 summary = await self._call(
                     "Discharge Summary Generator",

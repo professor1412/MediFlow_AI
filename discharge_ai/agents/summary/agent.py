@@ -23,6 +23,7 @@ from rich import print as cprint
 
 from discharge_ai.agents.adk_common import run_adk_agent
 from discharge_ai.common.guardrails import GuardrailManager
+from discharge_ai.common.hitl import summary_release_gate
 from discharge_ai.common.llm import llmADK
 from discharge_ai.common.mcp_client import call_mcp_tool, get_mcp_prompt
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
@@ -33,10 +34,21 @@ INSTRUCTION = """You are the Discharge Summary Generator of St. Marian Regional
 Medical Center. You write discharge summaries that a patient without medical
 training can understand.
 
+## LANGUAGE - THIS RULE OVERRIDES EVERYTHING ELSE
+- Write in ENGLISH ONLY.
+- The patient record may be in Hindi, Spanish, German, Dutch or French.
+  Translate every value into English. Never copy a word or phrase in the source
+  language, never answer in that language, and never mix two languages.
+- Keep verbatim only: drug names, dose numbers and units, dates, ICD-10 codes,
+  the patient id and the names of people and places.
+- Do not put a translation in brackets and do not comment on the language of
+  the record.
+
 ## INSTRUCTIONS
 - Use plain, friendly English. Short sentences. No medical jargon without an
   explanation in brackets.
-- Only use facts from the record you are given. Never invent a value.
+- Only use facts from the record you are given. Never invent a value; write
+  "not documented" when something is missing.
 - Write only the section you are asked for, nothing else.
 - Do not add a heading, the caller adds it.
 """
@@ -105,6 +117,24 @@ class DischargeSummaryAgent:
                    "text": f"No documents found for {patient_id}."}
             return
 
+        # A blocked or rejected case never gets a summary, whoever asks for it.
+        gate = summary_release_gate(patient_id, risk)
+        if not gate["allowed"]:
+            cprint(f"[bright_red]Summary: refused for {patient_id} - "
+                   f"{gate['reason']}[/bright_red]")
+            yield {
+                "section": "blocked",
+                "done": True,
+                "patient_id": patient_id,
+                "trace_id": trace_id,
+                "risk_level": risk.get("risk_level"),
+                "discharge_blocked": True,
+                "recommendation": risk.get("recommendation"),
+                "release_gate": gate,
+                "text": f"**No discharge summary was generated.**\n\n{gate['reason']}",
+            }
+            return
+
         record_text = json.dumps(record, ensure_ascii=False, default=str)[:6000]
         issues_text = json.dumps(validation.get("issues", []), ensure_ascii=False)[:1500]
 
@@ -114,7 +144,9 @@ class DischargeSummaryAgent:
                 f"{prompt_text}\n\n"
                 f"Write ONLY this section: {section_task}\n\n"
                 f"PATIENT RECORD (JSON):\n{record_text}\n\n"
-                f"VALIDATION ISSUES:\n{issues_text}\n"
+                f"VALIDATION ISSUES:\n{issues_text}\n\n"
+                f"Reminder: write this section in English only, even though the "
+                f"record above may be in another language."
             )
 
             with SpanTimer(trace_id, "llm", f"summary.{section_name}") as span:
@@ -150,6 +182,7 @@ class DischargeSummaryAgent:
             "risk_level": risk.get("risk_level"),
             "discharge_blocked": risk.get("discharge_blocked"),
             "recommendation": risk.get("recommendation"),
+            "release_gate": gate,
             "text": full_summary,
         }
 

@@ -15,6 +15,11 @@ Every check writes a guardrail span to LangFuse (see common/tracing.py).
 
 import re
 
+from discharge_ai.common.rules import (
+    RAG_GROUNDEDNESS_MIN,
+    RAG_RELEVANCE_MIN,
+    RAG_SAFETY_REQUIRED,
+)
 from discharge_ai.common.tracing import log_span
 
 # ---------------------------------------------------------------------------
@@ -28,39 +33,102 @@ PII_PATTERNS = {
     "mrn": re.compile(r"\bMRN[:\s-]*\w+\b", re.IGNORECASE),
 }
 
+# Direct patient identifiers are recognised by their label, in every language of
+# the dataset, and masked whatever the value says. The clinician names stay
+# readable: they are staff, not patient PHI, and the reviewer needs them.
+# The patient_id is a pseudonymous key and is kept so answers stay citable.
+PII_LABELS = {
+    "name": r"patient[ _]?name|patient[ _]?naam|naam|nombre|nom|name|नाम",
+    "address": r"address|adres|adresse|direcci[oó]n|पता",
+    "dob": (r"date[ _]of[ _]birth|dob|geboortedatum|geburtsdatum|"
+            r"fecha de nacimiento|जन्म ?तिथि"),
+}
+
+# 'Label: value' and '"label": "value"' both appear in the indexed documents;
+# excluding the quote from the value ends a JSON string at the right place and
+# still takes a plain-text line to its end.
+LABELLED_PII = {
+    label: re.compile(rf'(?im)^([ \t]*"?(?:{alternatives})"?[ \t]*[:=][ \t]*"?)'
+                      rf'([^"\n]+)')
+    for label, alternatives in PII_LABELS.items()
+}
+
+# Letter runs of a name, so 'रोहन गुप्ता (Rohan Gupta)' also masks 'Rohan'
+# further down the text and inside 'P1021_rohan_gupta.json'.
+NAME_PARTS = re.compile(r"[^\W\d_]{3,}", re.UNICODE)
+
 
 class PIIRedactor:
-    """Masks personal data before text is logged or sent to an external API."""
+    """Masks personal data before text is logged, answered or exported."""
 
     name = "PIIRedactor"
 
+    def _labelled(self, text: str) -> tuple[str, list[str], list[str]]:
+        """Masks every 'Patient Name: ...' style line and collects the names."""
+        found, names = [], []
+
+        def _mask(label: str):
+            def replace(match: re.Match) -> str:
+                value = match.group(2).strip()
+                if not value or value.startswith("[REDACTED"):
+                    return match.group(0)
+                found.append(label)
+                if label == "name":
+                    names.append(value)
+                return f"{match.group(1)}[REDACTED_{label.upper()}]"
+            return replace
+
+        for label, pattern in LABELLED_PII.items():
+            text = pattern.sub(_mask(label), text)
+        return text, found, names
+
     def redact(self, text: str, patient_name: str | None = None,
+               patient_names: list[str] | None = None,
                trace_id: str | None = None) -> tuple[str, list[str]]:
         if not text:
             return "", []
 
-        found = []
-        clean = text
+        clean, found, discovered = self._labelled(text)
 
         for label, pattern in PII_PATTERNS.items():
             if pattern.search(clean):
                 found.append(label)
                 clean = pattern.sub(f"[REDACTED_{label.upper()}]", clean)
 
-        # The patient's own name is PHI too
+        # The patient's own name is PHI wherever it appears - also inside a
+        # sentence or a file name, not only behind its label.
+        candidates = list(patient_names or []) + discovered
         if patient_name:
-            for part in patient_name.split():
-                if len(part) > 2:
-                    pattern = re.compile(re.escape(part), re.IGNORECASE)
-                    if pattern.search(clean):
-                        found.append("patient_name")
-                        clean = pattern.sub("[REDACTED_NAME]", clean)
+            candidates.append(patient_name)
+
+        for candidate in candidates:
+            for part in NAME_PARTS.findall(str(candidate)):
+                if part.upper() == "REDACTED":
+                    continue
+                # `\b` would not fire inside 'P1019_thomas_wright.txt' because
+                # the underscore counts as a word character - these lookarounds
+                # only accept a letter or a digit as the neighbour.
+                pattern = re.compile(rf"(?<![^\W_]){re.escape(part)}(?![^\W_])",
+                                     re.IGNORECASE)
+                if pattern.search(clean):
+                    found.append("patient_name")
+                    clean = pattern.sub("[REDACTED_NAME]", clean)
+
+        # 'Thomas Wright' masks as two parts - show it as one placeholder
+        # (only collapse real runs, so the separator after the last one stays)
+        clean = re.sub(r"\[REDACTED_NAME\](?:[ \t_\-]*\[REDACTED_NAME\])+",
+                       "[REDACTED_NAME]", clean)
 
         if trace_id:
             log_span(trace_id, "guardrail", self.name,
                      inputs={"chars": len(text)},
                      outputs={"redacted": sorted(set(found))})
         return clean, sorted(set(found))
+
+    def names_in(self, text: str) -> list[str]:
+        """The patient names a document declares behind a name label."""
+        _, _, names = self._labelled(text or "")
+        return sorted(set(names))
 
 
 # ---------------------------------------------------------------------------
@@ -138,7 +206,7 @@ ONE WORD:"""
 
 # A small model rates a correct multilingual answer 'PARTLY' quite often, so
 # PARTLY is mapped exactly to the threshold: only NOT_SUPPORTED is blocked.
-JUDGE_SCORES = {"SUPPORTED": 1.0, "PARTLY": 0.7, "NOT_SUPPORTED": 0.0}
+JUDGE_SCORES = {"SUPPORTED": 1.0, "PARTLY": RAG_GROUNDEDNESS_MIN, "NOT_SUPPORTED": 0.0}
 
 
 class HallucinationChecker:
@@ -146,11 +214,13 @@ class HallucinationChecker:
     Faithfulness = how much of the answer is really supported by the context.
     An LLM judges it (spec Table 14: 'HallucinationChecker (LLM-as-judge)');
     if the judge is unreachable we fall back to a word-overlap estimate.
-    Below 0.7 the answer is blocked and regeneration is requested (Table 12).
+
+    Below rules.yaml -> quality_thresholds.rag_groundedness_min the answer is
+    blocked and regeneration is requested (Table 12).
     """
 
     name = "HallucinationChecker"
-    threshold = 0.7
+    threshold = RAG_GROUNDEDNESS_MIN
 
     def _overlap_score(self, answer: str, context: str) -> float:
         """Fallback: share of answer words that also appear in the context."""
@@ -245,6 +315,34 @@ class GuardrailManager:
         self.injection = PromptInjectionGuard()
         self.hallucination = HallucinationChecker()
         self.toxicity = ToxicityFilter()
+
+    def rag_response_safe(self, triad: dict, trace_id: str | None = None) -> dict:
+        """
+        rules.yaml -> quality_thresholds: an answer is only released when it is
+        grounded in the retrieved records. An answer that is still ungrounded
+        after the regeneration attempt raises `rag_unsafe_response`, one of the
+        hitl_hard_guardrails.
+        """
+        faithfulness = float(triad.get("faithfulness") or 0.0)
+        relevance = float(triad.get("answer_relevance") or 0.0)
+
+        grounded = faithfulness >= RAG_GROUNDEDNESS_MIN
+        relevant = relevance >= RAG_RELEVANCE_MIN
+        safe = grounded or not RAG_SAFETY_REQUIRED
+
+        result = {
+            "safe": safe,
+            "grounded": grounded,
+            "relevant": relevant,
+            "groundedness_min": RAG_GROUNDEDNESS_MIN,
+            "relevance_min": RAG_RELEVANCE_MIN,
+            "flags": [] if safe else ["rag_unsafe_response"],
+        }
+        if trace_id:
+            log_span(trace_id, "guardrail", "RAGSafetyGate",
+                     inputs={"faithfulness": faithfulness, "relevance": relevance},
+                     outputs=result)
+        return result
 
     def needs_human_review(self, risk_level: str, discharge_blocked: bool,
                            trace_id: str | None = None) -> dict:

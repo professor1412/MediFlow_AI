@@ -23,10 +23,12 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from rich import print as cprint
 
-from discharge_ai.common.config import HOST_IP, MOCK_EHR_URL, PORT_MCP_SECONDARY, load_rules
+from discharge_ai.common.config import HOST_IP, MOCK_EHR_URL, PORT_MCP_SECONDARY
 from discharge_ai.common.documents import list_patient_ids, read_patient_file_texts
+from discharge_ai.common.rules import weight_for
 from discharge_ai.common.tracing import SpanTimer
 from discharge_ai.mcp_servers.clinical_logic import (
+    completeness_flags,
     cross_validate,
     merge_records,
     parse_document,
@@ -43,8 +45,6 @@ mcp = FastMCP(
     streamable_http_path="/analyticstools",
     warn_on_duplicate_tools=True,
 )
-
-RULES = load_rules()
 
 # Readmission benchmarks of the hospital network (simulated analytics data)
 POPULATION_BENCHMARKS = {
@@ -82,10 +82,12 @@ async def _validate_patient(patient_id: str) -> dict:
             response.raise_for_status()
             ehr = response.json()
     except Exception as error:      # noqa: BLE001
-        return {"record": record, "ehr": {}, "issues": [], "error": str(error)}
+        return {"record": record, "ehr": {}, "issues": [], "error": str(error),
+                "completeness_flags": completeness_flags(record)}
 
     issues = cross_validate(record, ehr)
-    return {"record": record, "ehr": ehr, "issues": issues}
+    return {"record": record, "ehr": ehr, "issues": issues,
+            "completeness_flags": completeness_flags(record)}
 
 
 @mcp.tool(
@@ -108,16 +110,14 @@ async def calculate_risk_score(
 
         validated = await _validate_patient(patient_id)
         flags = [issue["flag"] for issue in validated["issues"]]
+        flags += validated.get("completeness_flags", [])
         flags += [flag.strip() for flag in extra_flags.split(",") if flag.strip()]
 
         has_blocking = any(issue["action"] == "Block discharge"
                            for issue in validated["issues"])
         risk = score_risk(flags, has_blocking)
         risk["patient_id"] = patient_id
-        risk["weights_used"] = {
-            flag: RULES.get("risk", {}).get("weights", {}).get(flag, 1)
-            for flag in risk["flags"]
-        }
+        risk["weights_used"] = {flag: weight_for(flag) for flag in risk["flags"]}
         span.outputs = {"risk_level": risk["risk_level"], "risk_score": risk["risk_score"]}
     return risk
 
@@ -189,7 +189,8 @@ async def generate_risk_heatmap(
             validated = await _validate_patient(patient_id)
             issues = validated["issues"]
             has_blocking = any(issue["action"] == "Block discharge" for issue in issues)
-            risk = score_risk([issue["flag"] for issue in issues], has_blocking)
+            risk = score_risk([issue["flag"] for issue in issues]
+                              + validated.get("completeness_flags", []), has_blocking)
             counts[risk["risk_level"]] = counts.get(risk["risk_level"], 0) + 1
             rows.append({
                 "patient_id": patient_id,

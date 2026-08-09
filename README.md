@@ -157,8 +157,12 @@ Indexing, Retrieval, Augmentation, Generation (prompt fetched with
 
 ## 6. Validation rules
 
-Completeness (`configs/rules.yaml -> completeness`): a missing **blocking** field stops
-the pipeline, a missing non-blocking field triggers an **MCP elicitation** to the reviewer.
+Completeness (`configs/rules.yaml -> mandatory_clinical_fields` and
+`mandatory_prescription_fields`): every mandatory clinical field that is empty is scored
+with `missing_mandatory_field` (the soft demographic gaps `missing_address` and
+`missing_gender` carry their own smaller weight) and triggers an **MCP elicitation** to
+the reviewer. A prescription row with a gap raises `incomplete_prescription_fields`,
+which is one of the `hitl_hard_guardrails` and stops the pipeline.
 
 Cross-validation against the Mock EHR:
 
@@ -171,13 +175,33 @@ Cross-validation against the Mock EHR:
 | `lab_follow_up_mismatch_check` | Warning | flag for review |
 | `discharge_approval_check` | Critical | block discharge |
 | `bill_settlement_check` | Critical | block discharge |
+| `prescription_completeness_check` | Critical | block discharge |
+| `high_risk_med_counseling_check` | Warning | flag for review |
+| `service_line_check` | Critical | block discharge |
 
-The risk score adds the per-flag weights of `rules.yaml -> risk.weights`; any flag in
-`hard_stops` (or any "Block discharge" rule) forces human review whatever the score is.
+The risk score adds the per-flag weights of `rules.yaml -> risk_scoring_matrix.weights`;
+any flag in `hitl_hard_guardrails` (or any "Block discharge" rule) forces human review
+whatever the score is. The tiers come from `risk_scoring_matrix.thresholds`
+(`low_max: 2`, `medium_max: 8`) and the wording of the recommendation from
+`reporting.recommendations`.
 
-Only a case in the `auto_approve` tier (score <= 2, no blocking rule) is released
+Only a case in the `auto_approve` tier (score <= `low_max`, no blocking rule) is released
 automatically. Medium cases carry the recommendation "Edit" and always go to the HITL
 dashboard, so the decision and the recommendation can never contradict each other.
+
+Every audit report stamps `rules_version`, the SHA-256 of `configs/rules.yaml`, so a
+decision can be reproduced against the exact rule set that produced it.
+
+**Summary release gate** (`common/hitl.py`): a blocked or High-risk case only gets a
+discharge summary after the reviewer records **Approve** on the HITL Corrections page.
+A **Reject** withdraws the summary permanently — both the dashboard and the Summary
+Generator Agent refuse the request.
+
+**PHI masking**: the RAG Q&A answers are masked. Patient names, addresses, dates of
+birth and contact details are replaced with `[REDACTED_*]` placeholders in the retrieved
+context *before* the model sees it, again on the answer, and in the source file names.
+Patients stay identifiable by their pseudonymous `patient_id`; clinician names are kept
+because the reviewer needs them.
 
 ---
 
@@ -198,11 +222,13 @@ dashboard, so the decision and the recommendation can never contradict each othe
 
 | Guardrail | Trigger | Action |
 |---|---|---|
-| `PIIRedactor` | name, phone, Aadhaar, PAN, email, MRN | masked before logging |
-| `HallucinationChecker` | RAG answer, faithfulness < 0.7 (LLM-as-judge) | blocked, regenerated once |
+| `PIIRedactor` | patient name, address, date of birth, phone, Aadhaar, PAN, email, MRN | masked in the RAG context, answer, source file names and logs |
+| `HallucinationChecker` | RAG answer below `quality_thresholds.rag_groundedness_min` (LLM-as-judge) | blocked, regenerated once |
+| `RAGSafetyGate` | still ungrounded after the retry | `rag_unsafe_response` (hard guardrail) |
 | `PromptInjectionGuard` | injection patterns in a user question | rejected and logged |
 | `ToxicityFilter` | unsafe wording in clinical instructions | filtered out |
 | `GuardrailManager` | `risk_level=High` or `discharge_blocked=True` | mandatory HITL review |
+| Summary release gate | reviewer rejected, or blocked case without an approval | no discharge summary is generated |
 
 Every agent step, MCP tool call, LLM generation, sampling event, elicitation event and
 guardrail check is written as a span to `data/reports/langfuse_traces.jsonl` and, when
@@ -216,7 +242,7 @@ the LangFuse keys in `.env` are valid, to the LangFuse cloud project. One end-to
 | File | Purpose |
 |---|---|
 | `.env` | AWS Bedrock credentials, model ids, A2A shared secret, LangFuse keys |
-| `configs/rules.yaml` | completeness, reconciliation, risk weights, business rules |
+| `configs/rules.yaml` | mandatory fields, normalization standards, clinical policies, risk matrix, quality thresholds, reporting and business rules (read through `common/rules.py`) |
 | `configs/prompts.yaml` | the 5 MCP prompt templates |
 | `configs/agent_config.yaml` | agent / framework / port wiring |
 | `configs/mcpservers.json` | MCP server URLs for the multi-server client |

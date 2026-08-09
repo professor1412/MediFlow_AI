@@ -41,6 +41,11 @@ GUARDRAILS = GuardrailManager()
 SESSION_DB_FILE = str(SESSIONS_DIR / "agno_rag_sessions.db")
 NO_ANSWER = "I don't know - this information is not available in the patient records."
 
+# The answer is streamed, so a name could be split over two tokens. The last
+# characters of the buffer are held back until the next token arrives, which
+# keeps an identifier from slipping through half-masked.
+MASK_TAIL = 96
+
 STOP_WORDS = {"the", "a", "an", "is", "are", "was", "were", "and", "or", "of",
               "to", "in", "for", "on", "with", "at", "by", "from", "what",
               "which", "who", "does", "do", "did", "has", "have", "had"}
@@ -282,32 +287,47 @@ class ClinicalRAGQAAgent:
             ranked = self.augmentation.rerank(question, hits)
             span.outputs = {"kept": len(ranked)}
 
-        context = "\n\n".join(
+        raw_context = "\n\n".join(
             f"[{hit.metadata.get('patient_id')} / {hit.metadata.get('file_name')}]\n"
             f"{hit.page_content}"
             for hit in ranked
         )
+
+        # --- Guardrail: PHI masking ----------------------------------------
+        # The identifiers are masked in the CONTEXT before the model sees it, so
+        # a generated answer cannot contain them in the first place. The answer
+        # is masked again on the way out as a second layer. The patient_id is a
+        # pseudonymous key and stays readable so the answer remains citable.
+        patient_names = GUARDRAILS.pii.names_in(raw_context)
+        context, pii_found = GUARDRAILS.pii.redact(
+            raw_context, patient_names=patient_names, trace_id=trace_id
+        )
+
         sources = [{"patient_id": hit.metadata.get("patient_id"),
-                    "file_name": hit.metadata.get("file_name"),
+                    "file_name": _mask_file_name(hit.metadata.get("file_name", ""),
+                                                 patient_names),
                     "doc_type": hit.metadata.get("doc_type")} for hit in ranked]
 
         if not context.strip():
             yield {"type": "final", "answer": NO_ANSWER, "sources": [],
-                   "rag_triad": {}, "trace_id": trace_id}
+                   "rag_triad": {}, "trace_id": trace_id, "pii_masked": []}
             return
 
         # --- Role 4: generation (streaming) --------------------------------
         generation = await self._ensure_generation_agent()
         prompt = await generation.build_prompt(question, context)
 
-        answer_parts = []
+        answer_parts: list[str] = []
         generation_failed = ""
+        sent = 0
         with SpanTimer(trace_id, "llm", "rag.generation") as span:
             span.inputs = {"prompt_chars": len(prompt)}
             try:
                 async for token in generation.generate_stream(prompt, session_id=context_id):
                     answer_parts.append(token)
-                    yield {"type": "token", "text": token}
+                    delta, sent = _mask_delta("".join(answer_parts), sent, patient_names)
+                    if delta:
+                        yield {"type": "token", "text": delta}
             except Exception as error:      # noqa: BLE001
                 # Never end the stream silently: tell the caller what happened.
                 generation_failed = str(error)[:150]
@@ -315,11 +335,14 @@ class ClinicalRAGQAAgent:
                            f"({generation_failed}). Retrieval worked - the "
                            f"source documents below are the ones that match._")
                 answer_parts.append(message)
-                yield {"type": "token", "text": message}
             span.outputs = {"answer_chars": sum(len(part) for part in answer_parts),
                             "error": generation_failed}
 
-        answer = _clean_answer("".join(answer_parts))
+        answer, answer_pii = _mask_answer("".join(answer_parts), patient_names)
+        delta = answer[sent:]
+        if delta:
+            yield {"type": "token", "text": delta}
+        answer = _clean_answer(answer)
 
         if generation_failed:
             yield {
@@ -327,28 +350,46 @@ class ClinicalRAGQAAgent:
                 "trace_id": trace_id, "question": question, "patient_id": patient_id,
                 "answer": answer, "sources": sources, "rag_triad": {},
                 "prompt_injection": False, "llm_error": generation_failed,
+                "pii_masked": sorted(set(pii_found + answer_pii)),
             }
             return
 
         # --- Role 5: reflection + hallucination guardrail -------------------
         triad = self.reflection.score(question, answer, context, trace_id)
         if triad["blocked"]:
-            cprint("[bright_red]RAG: faithfulness below 0.7 - regenerating[/bright_red]")
+            cprint(f"[bright_red]RAG: faithfulness below "
+                   f"{GUARDRAILS.hallucination.threshold} - regenerating[/bright_red]")
             retry_prompt = (f"{prompt}\n\nIMPORTANT: your previous answer was not "
                             f"grounded in the context. Use ONLY the context above. "
                             f"If it does not contain the answer, reply exactly: "
                             f"{NO_ANSWER}")
-            retry_parts = []
+            retry_parts: list[str] = []
+            retry_sent = 0
             yield {"type": "token",
                    "text": "\n\n_[Guardrail: the first answer was not grounded in "
                            "the records - regenerating]_\n\n"}
             async for token in generation.generate_stream(retry_prompt,
                                                           session_id=context_id):
                 retry_parts.append(token)
-                yield {"type": "token", "text": token}
-            answer = _clean_answer("".join(retry_parts)) or NO_ANSWER
+                delta, retry_sent = _mask_delta("".join(retry_parts), retry_sent,
+                                                patient_names)
+                if delta:
+                    yield {"type": "token", "text": delta}
+
+            retry_answer, retry_pii = _mask_answer("".join(retry_parts), patient_names)
+            delta = retry_answer[retry_sent:]
+            if delta:
+                yield {"type": "token", "text": delta}
+
+            answer = _clean_answer(retry_answer) or NO_ANSWER
+            answer_pii += retry_pii
             triad = self.reflection.score(question, answer, context, trace_id)
             triad["regenerated"] = True
+
+        # rules.yaml -> quality_thresholds: an answer that is still ungrounded
+        # raises `rag_unsafe_response`, one of the hitl_hard_guardrails.
+        safety = GUARDRAILS.rag_response_safe(triad, trace_id)
+        triad["relevant"] = safety["relevant"]
 
         yield {
             "type": "final",
@@ -359,6 +400,9 @@ class ClinicalRAGQAAgent:
             "answer": answer,
             "sources": sources,
             "rag_triad": triad,
+            "rag_safety": safety,
+            "flags": safety["flags"],
+            "pii_masked": sorted(set(pii_found + answer_pii)),
             "prompt_injection": False,
         }
 
@@ -380,6 +424,31 @@ def _clean_answer(text: str) -> str:
     text = re.sub(r"<thinking>.*?</thinking>", "", text or "", flags=re.DOTALL)
     text = re.sub(r"\*\*Answer:?\*\*\s*", "", text, flags=re.IGNORECASE)
     return text.strip()
+
+
+def _mask_file_name(file_name: str, names: list[str]) -> str:
+    """'P1019_thomas_wright.txt' -> 'P1019_[REDACTED_NAME].txt'."""
+    masked, _ = GUARDRAILS.pii.redact(file_name or "", patient_names=names)
+    return masked
+
+
+def _mask_answer(text: str, names: list[str]) -> tuple[str, list[str]]:
+    """Masks the identifiers of the whole answer written so far."""
+    return GUARDRAILS.pii.redact(text or "", patient_names=names)
+
+
+def _mask_delta(written_so_far: str, already_sent: int,
+                names: list[str]) -> tuple[str, int]:
+    """
+    Streaming version of the mask: returns the piece of the masked answer that
+    has not been sent yet, holding back the last MASK_TAIL characters so an
+    identifier split over two tokens is never streamed half-masked.
+    """
+    masked, _ = _mask_answer(written_so_far, names)
+    safe_end = max(0, len(masked) - MASK_TAIL)
+    if safe_end <= already_sent:
+        return "", already_sent
+    return masked[already_sent:safe_end], safe_end
 
 
 def _split_question(query: str) -> tuple[str, str]:

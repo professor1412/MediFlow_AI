@@ -31,6 +31,7 @@ from rich import print as cprint
 
 from discharge_ai.common.guardrails import GuardrailManager
 from discharge_ai.common.mcp_client import call_mcp_tool, get_mcp_prompt, read_mcp_resource
+from discharge_ai.common.rules import missing_field_flag
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
 
 GUARDRAILS = GuardrailManager()
@@ -103,12 +104,17 @@ async def risk_node(state: ValidatorState) -> dict:
     with SpanTimer(state["trace_id"], "agent", "validator.risk") as span:
         span.inputs = {"patient_id": state["patient_id"]}
 
+        # rules.yaml scores every mandatory gap (`missing_mandatory_field`, with
+        # the smaller weights for the soft demographic gaps). The prescription
+        # table has its own hard guardrail.
         extra_flags = []
         completeness_after = state["completeness"].get("completeness_after", {})
-        for field in completeness_after.get("missing_optional", []):
-            extra_flags.append(f"missing_{field}")
+        for field in completeness_after.get("missing_fields", []):
+            extra_flags.append(missing_field_flag(field))
+        if completeness_after.get("prescription_completeness", {}).get("incomplete_rows"):
+            extra_flags.append("incomplete_prescription_fields")
         if state["completeness"].get("elicitation_action") in ("decline", "cancel"):
-            extra_flags.append("missing_doctor_details")
+            extra_flags.append("missing_mandatory_field")
 
         risk = await call_mcp_tool(
             "calculate_risk_score",

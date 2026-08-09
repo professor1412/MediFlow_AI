@@ -14,9 +14,7 @@ hard-coded here.
 import json
 import re
 
-from discharge_ai.common.config import load_rules
-
-RULES = load_rules()
+from discharge_ai.common import rules
 
 # ---------------------------------------------------------------------------
 # Language detection (English / Hindi / Spanish / German / Dutch / French)
@@ -39,22 +37,31 @@ def detect_language(text: str) -> str:
     """
     Small keyword based language detector - returns an ISO code.
     Hindi is found by its Devanagari script, the others by counting keywords.
+    Only the codes of normalization_standards.language_codes_supported are used.
     """
     text = text or ""
-    if any("ऀ" <= ch <= "ॿ" for ch in text):
+    supported = set(rules.SUPPORTED_LANGUAGES) or {"en"}
+
+    if any("ऀ" <= ch <= "ॿ" for ch in text) and "hi" in supported:
         return "hi"
 
     lowered = text.lower()
     scores = {code: sum(1 for hint in hints if hint in lowered)
-              for code, hints in LANGUAGE_HINTS.items()}
+              for code, hints in LANGUAGE_HINTS.items() if code in supported}
+    if not scores:
+        return "en"
     best_language = max(scores, key=scores.get)
     return best_language if scores[best_language] > 0 else "en"
 
 
 # ---------------------------------------------------------------------------
 # Medical abbreviations (also exposed as resource://medical-abbreviations)
+#
+# rules.yaml -> normalization_standards.abbreviation_map is the standard; the
+# entries below cover the route / lab shorthand the dataset also uses and that
+# the standard does not list. rules.yaml always wins on a shared key.
 # ---------------------------------------------------------------------------
-ABBREVIATIONS = {
+LOCAL_ABBREVIATIONS = {
     "BID": "twice daily",
     "TID": "three times daily",
     "QID": "four times daily",
@@ -82,6 +89,8 @@ ABBREVIATIONS = {
     "BNP": "heart failure blood marker",
     "eGFR": "kidney function",
 }
+
+ABBREVIATIONS = {**LOCAL_ABBREVIATIONS, **rules.ABBREVIATION_MAP}
 
 
 def expand_abbreviations(text: str) -> str:
@@ -111,6 +120,7 @@ LABEL_TO_FIELD = {
     "bed no": "bed_no",
     "attending physician": "doctors",
     "consulting doctors": "consulting_doctors",
+    "service line": "service_line",
     "discharge ok": "discharge_approved",
     "discharge approved": "discharge_approved",
     "language of record": "language_of_record",
@@ -139,6 +149,7 @@ LABEL_TO_FIELD = {
     "cama": "bed_no",
     "médico tratante": "doctors",
     "médicos consultores": "consulting_doctors",
+    "línea de servicio": "service_line",
     "alta aprobada": "discharge_approved",
     "idioma del registro": "language_of_record",
     "estado de pago": "payment_status",
@@ -156,6 +167,7 @@ LABEL_TO_FIELD = {
     "station": "ward",
     "bett": "bed_no",
     "behandelnder arzt": "doctors",
+    "fachabteilung": "service_line",
     "entlassung genehmigt": "discharge_approved",
     "sprache der akte": "language_of_record",
     "zahlungsstatus": "payment_status",
@@ -172,6 +184,7 @@ LABEL_TO_FIELD = {
     "afdeling": "ward",
     "bed": "bed_no",
     "behandelend arts": "doctors",
+    "specialisme": "service_line",
     "ontslag goedgekeurd": "discharge_approved",
     "taal van dossier": "language_of_record",
     "betaalstatus": "payment_status",
@@ -302,7 +315,8 @@ def parse_document(text: str, doc_type: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Completeness validation (spec Table 3 / rules.yaml -> completeness)
+# Completeness validation
+# (rules.yaml -> mandatory_clinical_fields / mandatory_prescription_fields)
 # ---------------------------------------------------------------------------
 def _is_empty(value) -> bool:
     if value is None:
@@ -314,19 +328,68 @@ def _is_empty(value) -> bool:
     return False
 
 
-def check_completeness(record: dict, doc_type: str) -> dict:
-    """
-    Compares one document record against the required / blocking field lists.
-    Returns missing_blocking, missing_optional and a completeness score.
-    """
-    completeness_rules = RULES.get("completeness", {})
-    doc_rules = completeness_rules.get(doc_type, {})
-    required = doc_rules.get("required", [])
-    blocking = doc_rules.get("blocking", [])
+def _field_value(record: dict, field: str):
+    """First non-empty value among the record keys that satisfy a rule field."""
+    for key in rules.record_keys(field):
+        if not _is_empty(record.get(key)):
+            return record.get(key)
+    return None
 
-    missing = [field for field in required if _is_empty(record.get(field))]
-    missing_blocking = [field for field in missing if field in blocking]
-    missing_optional = [field for field in missing if field not in blocking]
+
+def check_prescription_completeness(record: dict) -> dict:
+    """
+    rules.yaml: "every discharge prescription row must populate these columns".
+
+    A row with a gap raises `incomplete_prescription_fields`, which is one of
+    the hitl_hard_guardrails - such a case can never be auto-released.
+    """
+    required = rules.MANDATORY_PRESCRIPTION_FIELDS
+    rows = [med for med in (record.get("medications") or []) if isinstance(med, dict)]
+
+    incomplete = []
+    for index, row in enumerate(rows):
+        missing = [field for field in required if _is_empty(_field_value(row, field))]
+        if missing:
+            incomplete.append({
+                "sl_no": row.get("sl_no", index + 1),
+                "medicine_name": _field_value(row, "medicine_name") or "?",
+                "missing_fields": missing,
+            })
+
+    return {
+        "required_fields": required,
+        "row_count": len(rows),
+        "incomplete_rows": incomplete,
+        "complete": not incomplete,
+    }
+
+
+def check_completeness(record: dict, doc_type: str = "discharge_report") -> dict:
+    """
+    Compares one document record against the mandatory field list of rules.yaml.
+
+    rules.yaml no longer ships a per-document `blocking` list: a gap is blocking
+    when the flag it raises is one of risk_scoring_matrix.hitl_hard_guardrails.
+    For the discharge record that is the prescription table
+    (`incomplete_prescription_fields`); the demographic and clinical gaps are
+    scored through the risk matrix instead (`missing_mandatory_field`, with the
+    smaller weights of `missing_address` / `missing_gender`).
+    """
+    required = rules.mandatory_fields(doc_type)
+
+    missing = [field for field in required if _is_empty(_field_value(record, field))]
+
+    prescriptions = {}
+    missing_blocking: list[str] = []
+    if doc_type in ("discharge_report", "doctor_report"):
+        prescriptions = check_prescription_completeness(record)
+        missing_blocking = sorted({
+            f"prescription row {row['sl_no']}: {field}"
+            for row in prescriptions["incomplete_rows"]
+            for field in row["missing_fields"]
+        })
+
+    missing_optional = [field for field in missing if field not in missing_blocking]
 
     score = 100.0 if not required else round(
         (len(required) - len(missing)) / len(required) * 100, 1
@@ -338,9 +401,24 @@ def check_completeness(record: dict, doc_type: str) -> dict:
         "missing_fields": missing,
         "missing_blocking": missing_blocking,
         "missing_optional": missing_optional,
+        "prescription_completeness": prescriptions,
         "completeness_score": score,
         "blocked": bool(missing_blocking),
+        "rules_version": rules.rules_version(),
     }
+
+
+def completeness_flags(record: dict, doc_type: str = "discharge_report") -> list[str]:
+    """
+    The risk flags of the completeness check, so that every caller of
+    score_risk() (validator, analytics tools, heat map) scores the same gaps.
+    """
+    completeness = check_completeness(record, doc_type)
+    flags = [rules.missing_field_flag(field)
+             for field in completeness["missing_fields"]]
+    if completeness.get("prescription_completeness", {}).get("incomplete_rows"):
+        flags.append("incomplete_prescription_fields")
+    return flags
 
 
 def merge_records(records: list[dict]) -> dict:
@@ -384,8 +462,7 @@ def is_bill_paid(record: dict) -> bool | None:
 
 def elicitation_field_types(fields: list[str]) -> dict:
     """Field -> python type name, used to build the Pydantic elicitation schema."""
-    declared = RULES.get("completeness", {}).get("field_types", {})
-    return {field: declared.get(field, "string") for field in fields}
+    return rules.field_types(fields)
 
 
 # ---------------------------------------------------------------------------
@@ -427,10 +504,14 @@ def medication_names(record: dict) -> list[str]:
 
 def allergy_conflicts(record: dict, ehr_allergies: list[str]) -> list[dict]:
     """
-    Uses rules.yaml -> reconciliation.allergies.cross_reactivity to detect a
-    prescribed drug that conflicts with a documented allergy.
+    rules.yaml -> clinical_validation_policies.allergy_must_not_match_prescription:
+    a prescribed drug may never collide with a documented allergy (the drug
+    families themselves come from the cross-reactivity table in common/rules.py).
     """
-    cross = RULES.get("reconciliation", {}).get("allergies", {}).get("cross_reactivity", {})
+    if not rules.ALLERGY_MUST_NOT_MATCH_PRESCRIPTION:
+        return []
+
+    cross = rules.CROSS_REACTIVITY
     conflicts = []
     prescribed = medication_names(record)
 
@@ -445,30 +526,90 @@ def allergy_conflicts(record: dict, ehr_allergies: list[str]) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# Service lines that always need a human
+# (rules.yaml -> clinical_validation_policies.*_always_hitl)
+# ---------------------------------------------------------------------------
+SERVICE_LINE_KEYWORDS = {
+    "pediatric": ["pediatric", "paediatric", "pediatría", "pediatria", "pédiatrie",
+                  "kinderklinik", "kindergeneeskunde", "neonat", "nicu", "बाल रोग"],
+    "obstetric": ["obstetric", "obstetricia", "geburtshilfe", "verloskunde",
+                  "maternity", "antenatal", "prenatal", "postpartum", "प्रसूति"],
+    "oncology": ["oncolog", "oncología", "onkologie", "oncologie", "chemotherap",
+                 "cancer", "carcinoma", "tumor", "tumour", "कैंसर"],
+}
+
+# ICD-10 chapters: C00-D49 = neoplasms, O00-O9A / Z34-Z39 = pregnancy & childbirth
+ONCOLOGY_CODE = re.compile(r"\b(C\d{2}|D[0-4]\d)", re.IGNORECASE)
+OBSTETRIC_CODE = re.compile(r"\b(O\d{2}|Z3[4-9])", re.IGNORECASE)
+PEDIATRIC_MAX_AGE = 18
+
+
+def _age_of(record: dict) -> int | None:
+    """The patient age as a number, whatever the source format wrote."""
+    match = re.search(r"\d{1,3}", str(record.get("age", "")))
+    return int(match.group(0)) if match else None
+
+
+def detect_service_lines(record: dict, ehr: dict | None = None) -> list[str]:
+    """
+    Returns the always-HITL service lines this case belongs to
+    ('pediatric' / 'obstetric' / 'oncology'), based on the service line and
+    ward on the note, the EHR speciality and the ICD-10 chapter.
+    """
+    ehr = ehr or {}
+    haystack = " ".join(str(value) for value in (
+        record.get("service_line", ""),
+        record.get("ward", ""),
+        json.dumps(record.get("discharge_diagnosis", ""), ensure_ascii=False),
+        (ehr.get("care_plan") or {}).get("speciality", ""),
+    )).lower()
+
+    codes = " ".join((ehr.get("patient") or {}).get("primary_dx", []) or []) \
+        + " " + haystack
+
+    found = []
+    for line, keywords in SERVICE_LINE_KEYWORDS.items():
+        if any(keyword in haystack for keyword in keywords):
+            found.append(line)
+
+    age = _age_of(record)
+    if age is not None and age < PEDIATRIC_MAX_AGE and "pediatric" not in found:
+        found.append("pediatric")
+    if ONCOLOGY_CODE.search(codes) and "oncology" not in found:
+        found.append("oncology")
+    if OBSTETRIC_CODE.search(codes) and "obstetric" not in found:
+        found.append("obstetric")
+
+    # Only the lines rules.yaml really marks as always-HITL
+    return [line for line in found if rules.ALWAYS_HITL_SERVICE_LINES.get(line)]
+
+
+# ---------------------------------------------------------------------------
 # Cross-validation against the Mock EHR (spec Table 4)
 # ---------------------------------------------------------------------------
 def cross_validate(record: dict, ehr: dict) -> list[dict]:
     """
-    Applies the seven Table-4 rules and returns one issue dict per finding:
+    Applies the Table-4 rules plus the rules.yaml clinical policies and returns
+    one issue dict per finding:
         {rule_id, severity, description, action, flag}
     """
     issues: list[dict] = []
-    reconciliation = RULES.get("reconciliation", {})
-    business = RULES.get("business_rules", {})
+    high_risk = [med.lower() for med in rules.HIGH_RISK_MEDS]
 
     def add(rule_id, severity, description, action, flag):
         issues.append({"rule_id": rule_id, "severity": severity,
                        "description": description, "action": action, "flag": flag})
 
     # --- 1. med_omission_check ---------------------------------------------
+    # Any discrepancy on a high-risk medication (dropped from the note or added
+    # without an EHR order) pages the pharmacist: rules.yaml scores it 9 and
+    # lists it under hitl_hard_guardrails.
     discharge_meds = set(medication_names(record))
     ehr_meds = {canonical_med_name(m.get("name", "")) for m in ehr.get("medications", [])}
     omitted = sorted(ehr_meds - discharge_meds - {""})
     added = sorted(discharge_meds - ehr_meds - {""})
 
     if omitted:
-        high_risk = [m.lower() for m in reconciliation.get("medications", {})
-                     .get("high_risk_meds", [])]
         flag = ("high_risk_med_missing_in_ehr"
                 if any(m in high_risk for m in omitted) else "medication_omission")
         add("med_omission_check", "Warning",
@@ -476,8 +617,6 @@ def cross_validate(record: dict, ehr: dict) -> list[dict]:
             "Flag for review", flag)
 
     if added:
-        high_risk = [m.lower() for m in reconciliation.get("medications", {})
-                     .get("high_risk_meds", [])]
         severity = "Critical" if any(m in high_risk for m in added) else "Warning"
         flag = ("high_risk_med_missing_in_ehr"
                 if any(m in high_risk for m in added) else "medication_added")
@@ -493,28 +632,33 @@ def cross_validate(record: dict, ehr: dict) -> list[dict]:
             "Block discharge", "allergy_contradiction")
 
     # --- 3. diagnosis_mismatch_check ---------------------------------------
-    if reconciliation.get("diagnosis", {}).get("require_match_with_ehr", True):
-        note_text = json.dumps(record.get("discharge_diagnosis", ""), ensure_ascii=False).lower()
-        ehr_codes = ehr.get("patient", {}).get("primary_dx", [])
-        missing_codes = [code for code in ehr_codes if code.lower() not in note_text]
-        if ehr_codes and missing_codes:
-            add("diagnosis_mismatch_check", "Warning",
-                f"EHR care-plan diagnoses not found on the discharge note: "
-                f"{', '.join(missing_codes)}",
-                "Flag for review", "diagnosis_mismatch")
+    # normalization_standards.icd10_map lets a note that spells the diagnosis
+    # out ("Type 2 Diabetes Mellitus") match the EHR code (E11.9).
+    note_text = json.dumps(record.get("discharge_diagnosis", ""),
+                           ensure_ascii=False).lower()
+    ehr_codes = ehr.get("patient", {}).get("primary_dx", [])
+    missing_codes = [
+        code for code in ehr_codes
+        if code.lower() not in note_text
+        and rules.ICD10_TO_NAME.get(code, "\0").lower() not in note_text
+    ]
+    if ehr_codes and missing_codes:
+        add("diagnosis_mismatch_check", "Warning",
+            f"EHR care-plan diagnoses not found on the discharge note: "
+            f"{', '.join(missing_codes)}",
+            "Flag for review", "diagnosis_mismatch")
 
     # --- 4. follow_up_missing_check ----------------------------------------
     care_plan = ehr.get("care_plan", {})
-    if care_plan.get("followup_required") and reconciliation.get("followup", {}).get(
-            "require_when_care_plan_mandates", True):
-        if _is_empty(record.get("follow_up_appointments")):
+    if care_plan.get("followup_required"):
+        if _is_empty(_field_value(record, "follow_up_appointment")):
             add("follow_up_missing_check", "Critical",
                 f"Care plan requires {care_plan.get('speciality')} follow-up within "
                 f"{care_plan.get('window_days')} days but none is documented",
                 "Block discharge", "followup_missing")
 
     # --- 5. lab_follow_up_mismatch_check -----------------------------------
-    if reconciliation.get("labs", {}).get("require_action_for_abnormal", True):
+    if rules.ABNORMAL_LAB_REQUIRES_FOLLOWUP:
         note_blob = json.dumps(record, ensure_ascii=False, default=str).lower()
         for lab in ehr.get("labs", []):
             if lab.get("abnormal") and lab.get("test", "").lower() not in note_blob:
@@ -524,7 +668,7 @@ def cross_validate(record: dict, ehr: dict) -> list[dict]:
                     "Flag for review", "abnormal_lab_unresolved")
 
     # --- 6. discharge_approval_check ---------------------------------------
-    if business.get("discharge_ok_field_required", True):
+    if rules.DISCHARGE_OK_REQUIRED:
         approved = record.get("discharge_approved")
         if isinstance(approved, str):
             approved = approved.strip().upper().startswith(YES_WORDS)
@@ -532,10 +676,10 @@ def cross_validate(record: dict, ehr: dict) -> list[dict]:
             add("discharge_approval_check", "Critical",
                 "Discharge is not approved by the treating physician "
                 "(discharge_approved is missing or NO)",
-                "Block discharge", "discharge_ok_missing")
+                "Block discharge", "missing_discharge_approval")
 
     # --- 7. bill_settlement_check ------------------------------------------
-    if business.get("bill_must_be_paid_before_release", True):
+    if rules.BILL_MUST_BE_PAID:
         paid = is_bill_paid(record)
         guarantee = str(record.get("insurance_guarantee_letter", "")).upper()
         has_guarantee = "YES" in guarantee or "RECEIVED" in guarantee
@@ -543,46 +687,76 @@ def cross_validate(record: dict, ehr: dict) -> list[dict]:
             add("bill_settlement_check", "Critical",
                 f"Bill payment status is '{record.get('payment_status')}' and no "
                 f"insurance guarantee letter is on file",
-                "Block discharge", "bill_unpaid")
+                "Block discharge", "bill_unpaid_with_discharge_ok")
         elif paid is None and not has_guarantee:
             add("bill_settlement_check", "Warning",
                 "No payment status found on the hospital bill",
-                "Flag for review", "bill_unpaid")
+                "Flag for review", "bill_unpaid_with_discharge_ok")
+
+    # --- 8. prescription_completeness_check --------------------------------
+    prescriptions = check_prescription_completeness(record)
+    for row in prescriptions["incomplete_rows"]:
+        add("prescription_completeness_check", "Critical",
+            f"Prescription row {row['sl_no']} ({row['medicine_name']}) is missing: "
+            f"{', '.join(row['missing_fields'])}",
+            "Block discharge", "incomplete_prescription_fields")
+
+    # --- 9. high_risk_med_counseling_check ---------------------------------
+    instructions = json.dumps(record.get("discharge_instructions", ""),
+                              ensure_ascii=False).lower()
+    counseling_documented = any(
+        word in instructions for word in
+        ("counsel", "asesoramiento", "beratung", "voorlichting", "conseil", "परामर्श")
+    )
+    for med in rules.HIGH_RISK_MEDS:
+        canonical = canonical_med_name(med)
+        if canonical and canonical in discharge_meds and not counseling_documented:
+            add("high_risk_med_counseling_check", "Warning",
+                f"{med} is prescribed but no pharmacist counseling is documented "
+                f"in the discharge instructions",
+                "Flag for review", "high_risk_med_no_counseling")
+
+    # --- 10. service_line_check --------------------------------------------
+    for line in detect_service_lines(record, ehr):
+        add("service_line_check", "Critical",
+            f"{line.title()} case - rules.yaml requires human review for this "
+            f"service line",
+            "Block discharge", f"service_line_{line}")
 
     return issues
 
 
 # ---------------------------------------------------------------------------
-# Risk scoring and routing (rules.yaml -> risk)
+# Risk scoring and routing (rules.yaml -> risk_scoring_matrix + reporting)
 # ---------------------------------------------------------------------------
 def score_risk(flags: list[str], has_blocking_issue: bool = False) -> dict:
     """
-    Adds up the per-flag weights, applies the hard stops and returns the
-    risk level plus the recommendation shown to the clinician.
+    Adds up the per-flag weights of risk_scoring_matrix.weights, applies the
+    hitl_hard_guardrails and maps the score onto a tier with the thresholds:
 
-    has_blocking_issue is True when any cross-validation rule of Table 4
-    returned the action "Block discharge" - such a case can never be
-    auto-approved, whatever the numeric score says.
+        score <= low_max     -> Low    / auto_approve
+        score <= medium_max  -> Medium / hitl_standard
+        otherwise            -> High   / hitl_urgent
+
+    Any flag listed under hitl_hard_guardrails forces the High tier whatever
+    the numeric score says. has_blocking_issue is True when a cross-validation
+    rule returned the action "Block discharge" - such a case can never be
+    auto-approved either.
     """
-    risk_rules = RULES.get("risk", {})
-    weights = risk_rules.get("weights", {})
-    hard_stops = risk_rules.get("hard_stops", [])
-    routing = risk_rules.get("routing", {})
-
     unique_flags = sorted(set(flags))
-    risk_score = sum(weights.get(flag, 1) for flag in unique_flags)
-    triggered_hard_stops = [flag for flag in unique_flags if flag in hard_stops]
+    risk_score = sum(rules.weight_for(flag) for flag in unique_flags)
+    triggered_guardrails = [flag for flag in unique_flags if rules.is_hard_guardrail(flag)]
 
-    if triggered_hard_stops:
+    if triggered_guardrails:
         risk_level, tier = "High", "hitl_urgent"
-    elif risk_score <= routing.get("auto_approve", {}).get("max_score", 2):
+    elif risk_score <= rules.LOW_MAX:
         risk_level, tier = "Low", "auto_approve"
-    elif risk_score <= routing.get("hitl_standard", {}).get("max_score", 8):
+    elif risk_score <= rules.MEDIUM_MAX:
         risk_level, tier = "Medium", "hitl_standard"
     else:
         risk_level, tier = "High", "hitl_urgent"
 
-    # A Table-4 rule with the action "Block discharge" always needs a human
+    # A rule with the action "Block discharge" always needs a human
     if has_blocking_issue and tier == "auto_approve":
         risk_level, tier = "Medium", "hitl_standard"
 
@@ -595,10 +769,13 @@ def score_risk(flags: list[str], has_blocking_issue: bool = False) -> dict:
         "risk_score": risk_score,
         "risk_level": risk_level,
         "routing_tier": tier,
-        "hard_stops": triggered_hard_stops,
+        "hard_stops": triggered_guardrails,
+        "hitl_hard_guardrails": triggered_guardrails,
         "recommendation": recommendation,
-        "action": routing.get(tier, {}).get("action", ""),
-        "discharge_blocked": (bool(triggered_hard_stops) or risk_level == "High"
+        "action": rules.recommendation_text(risk_level),
+        "sla_seconds": rules.SLA_SECONDS.get(tier),
+        "rules_version": rules.rules_version(),
+        "discharge_blocked": (bool(triggered_guardrails) or risk_level == "High"
                               or has_blocking_issue),
     }
 

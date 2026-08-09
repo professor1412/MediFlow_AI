@@ -41,10 +41,25 @@ summary-generation-prompt:
   used_by: Summary Generator Agent
   template: |
     Write a {audience}-friendly discharge summary for a {risk_level}-risk case.
-    Use plain language. Cover, in order: who the patient is, their diagnosis,
-    their medicines (what/when/why), their lab results (flag anything abnormal),
-    their bill status, and clear next-step instructions and follow-up dates.
-    Do not invent facts that are not present in the provided record.
+
+    LANGUAGE (this rule overrides everything else):
+    - Write the summary in ENGLISH ONLY.
+    - The record may be in Hindi, Spanish, German, Dutch or French. Translate
+      every value into English; never copy a phrase in the source language and
+      never mix two languages in one summary.
+    - Keep only these verbatim: drug names, dose numbers and units, dates,
+      ICD-10 codes, patient id, and the names of people and places.
+    - Do not add a translation in brackets. Do not add a note about the
+      language of the record.
+
+    CONTENT:
+    - Use plain language, short sentences, no jargon without a plain-English
+      explanation in brackets.
+    - Cover, in order: who the patient is, their diagnosis, their medicines
+      (what/when/why), their lab results (flag anything abnormal), their bill
+      status, and clear next-step instructions and follow-up dates.
+    - Do not invent facts that are not present in the provided record. If a
+      value is missing, write "not documented" instead of guessing.
 
 rag-answer-prompt:
   parameters: [context_length]
@@ -58,6 +73,17 @@ rag-answer-prompt:
     facts: if the CONTEXT contains no information relevant to the question,
     respond EXACTLY with: "I don't know - this information is not available in
     the patient records." Cite the patient_id(s) you used.
+
+    LANGUAGE: answer in ENGLISH ONLY, even when the records are in Hindi,
+    Spanish, German, Dutch or French. Translate the values you quote; never
+    answer in the language of the record and never mix two languages.
+
+    PRIVACY: the records are masked. [REDACTED_NAME], [REDACTED_ADDRESS],
+    [REDACTED_DOB], [REDACTED_PHONE] and the other [REDACTED_*] placeholders are
+    removed patient identifiers. Repeat the placeholder as it is, never guess
+    what is behind it, and never reconstruct a name, address, date of birth or
+    contact detail from anywhere else. Identify patients by their patient_id.
+
     CONTEXT:
     {context}
     QUESTION: {question}

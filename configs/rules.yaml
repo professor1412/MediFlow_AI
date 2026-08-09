@@ -1,190 +1,177 @@
 # =============================================================================
-#  rules.yaml
-#  Care-Plan & EHR Validation Agent — pipeline rules
-#  Facility: St. Marian Regional Medical Center
-#
-#  Risk model:  each triggered flag contributes its weight to a cumulative
-#  risk_score. The score is then mapped to a routing tier (section 6).
-#  Any flag listed under `hard_stops` forces HITL regardless of the score.
+#  rules.yaml  —  Single source of truth for clinical validation & risk scoring
+# =============================================================================
+#  Loaded by:  Completeness Agent, EHR Validation Agent, Reporting Agent.
+#  Versioning: every audit report stamps the SHA-256 of this file as
+#              `rules_version` for compliance reproducibility.
 # =============================================================================
 
 # -----------------------------------------------------------------------------
-# 1. Pipeline metadata
+# 1. Mandatory clinical fields  (used by Clinical Data Completeness Agent)
 # -----------------------------------------------------------------------------
-pipeline:
-  name: care-plan-ehr-validation
-  version: 1.0.0
-  facility: St. Marian Regional Medical Center
-  ehr_source: mock_ehr.data          # immutable source of truth for reconciliation
+mandatory_clinical_fields:
+  - patient_id
+  - patient_name
+  - age
+  - gender
+  - address
+  - admission_date
+  - discharge_date
+  - ward
+  - bed_no
+  - attending_physician
+  - consulting_doctors
+  - discharge_diagnosis
+  - medications
+  - allergies
+  - follow_up_appointment
+  - discharge_instructions
+
+# Every discharge prescription row must populate these columns.
+# Validated by Clinical Data Completeness Agent; gaps trigger HITL.
+mandatory_prescription_fields:
+  - sl_no
+  - medicine_name
+  - strength
+  - dosage
+  - frequency
+  - route
+  - period
+  - remarks
+  - total_quantity
 
 # -----------------------------------------------------------------------------
-# 2. Ingestion / extraction
+# 2. Normalization standards  (used by Translation & Normalization Agent)
 # -----------------------------------------------------------------------------
-ingestion:
-  input_root: Data/incoming
-  document_types:
-    - lab_reports
-    - doctor_reports
-    - bills
-  supported_formats: [txt, json, pdf, png]
-  ocr:
-    # Scanned/binary inputs are read from their sidecar .ocr.txt files.
-    enabled: true
-    sidecar_suffix: .ocr.txt          # e.g. P1020_labs.pdf -> P1020_labs.pdf.ocr.txt
-    min_confidence: 0.60              # below this -> flag ocr_low_confidence
-    binary_formats: [pdf, png]
-  patient_id_pattern: '^P\d{4}'       # prefix that keys every incoming file
+normalization_standards:
+  abbreviation_map:
+    HTN: "Hypertension"
+    T2DM: "Type 2 Diabetes Mellitus"
+    DM2: "Type 2 Diabetes Mellitus"
+    CHF: "Congestive Heart Failure"
+    COPD: "Chronic Obstructive Pulmonary Disease"
+    MI: "Myocardial Infarction"
+    CAD: "Coronary Artery Disease"
+    CKD: "Chronic Kidney Disease"
+    UTI: "Urinary Tract Infection"
+    PNA: "Pneumonia"
+    SOB: "Shortness of Breath"
+    BP: "Blood Pressure"
+    HR: "Heart Rate"
+    RR: "Respiratory Rate"
+    Temp: "Temperature"
+    Hx: "History"
+    Rx: "Prescription"
+    Dx: "Diagnosis"
+    Tx: "Treatment"
+    PRN: "as needed"
+    BID: "twice daily"
+    TID: "three times daily"
+    QID: "four times daily"
+    QD: "once daily"
+    QHS: "at bedtime"
+
+  icd10_map:
+    "Type 2 Diabetes Mellitus": "E11.9"
+    "Hypertension": "I10"
+    "Congestive Heart Failure": "I50.9"
+    "Chronic Obstructive Pulmonary Disease": "J44.9"
+    "Myocardial Infarction": "I21.9"
+    "Asthma": "J45.909"
+    "Pneumonia": "J18.9"
+    "Acute Bronchitis": "J20.9"
+    "Coronary Artery Disease": "I25.10"
+
+  language_codes_supported: [en, es, hi, de, fr, nl]
 
 # -----------------------------------------------------------------------------
-# 3. Translation (multilingual records)
+# 3. Clinical validation policies
 # -----------------------------------------------------------------------------
-translation:
-  enabled: true
-  target_language: en
-  supported_languages: [en, es, hi, de, fr, nl]
-  # Records below this confidence raise `low_translation_confidence`
-  # (a guardrail — never auto-approve on an uncertain translation).
-  min_confidence: 0.85
-  low_confidence_languages: [hi, de, fr, nl]   # non-EN records reviewed more strictly
+clinical_validation_policies:
+  abnormal_lab_requires_followup: true
+  high_risk_meds_need_counseling:
+    - Warfarin
+    - Insulin
+    - Methotrexate
+    - Digoxin
+    - Heparin
+  allergy_must_not_match_prescription: true
+  pediatric_always_hitl: true
+  obstetric_always_hitl: true
+  oncology_always_hitl: true
 
 # -----------------------------------------------------------------------------
-# 4. Clinical reconciliation (discharge document vs. EHR)
+# 4. Risk scoring matrix
 # -----------------------------------------------------------------------------
-reconciliation:
-  medications:
-    canonicalize: true                # Metformina->metformin, Amoxicilline->amoxicillin, etc.
-    match_on: [name, dose, frequency]
-    flags:
-      medication_omission: true       # EHR-ordered med dropped from discharge note
-      medication_added: true          # discharge note adds a med not in the EHR
-    high_risk_meds: [Warfarin, Heparin, Insulin, Digoxin, Clopidogrel]
-  allergies:
-    # Prescribing a drug the patient is allergic to is a hard safety stop.
-    contradiction_is_hard_stop: true
-    cross_reactivity:
-      Penicillin: [Amoxicillin, Amoxicilline, Amoxicillin-Clavulanate, Ampicillin]
-  labs:
-    # Abnormal labs must have a documented action in the discharge note.
-    require_action_for_abnormal: true
-    flag: abnormal_lab_unresolved
-  followup:
-    require_when_care_plan_mandates: true
-    flag: followup_missing
-  diagnosis:
-    require_match_with_ehr: true
-    flag: diagnosis_mismatch
-
-# -----------------------------------------------------------------------------
-# 4b. Completeness validation (spec Table 3)
-#     Exposed to agents as MCP Resource resource://clinical-rules/completeness.
-#     `blocking` fields missing -> discharge summary auto-generation is blocked
-#     and HITL must intervene. Non-blocking missing fields -> MCP Elicitation.
-# -----------------------------------------------------------------------------
-completeness:
-  discharge_report:
-    required: [patient_id, patient_name, age, gender, address, admission_date,
-               discharge_date, ward, bed_no, doctors, discharge_diagnosis,
-               medications, adr_allergy_info, follow_up_appointments,
-               discharge_instructions, discharge_approved_by, discharge_approved]
-    blocking: [patient_id, patient_name, discharge_diagnosis, discharge_approved,
-               medications]
-  lab_report:
-    required: [patient_id, vendor_name, lab_name, report_date, tests]
-    blocking: [patient_id, tests]
-  bill:
-    required: [patient_id, hospital_name, billing_date, line_items,
-               total_amount, payment_status]
-    blocking: [patient_id, total_amount, payment_status]
-  prescription:
-    required: [sl_no, medicine_name, strength, dosage, frequency, route,
-               period, remarks, total_quantity]
-    blocking: [medicine_name, strength, frequency, route]
-  # Field types drive the Pydantic elicitation schema for soft gaps.
-  field_types:
-    age: integer
-    address: string
-    gender: string
-    doctors: string
-    follow_up_appointments: string
-    admission_date: string
-    discharge_date: string
-    ward: string
-    bed_no: string
-
-# -----------------------------------------------------------------------------
-# 5. Data-entry / demographic completeness
-#    Soft gaps carry small weights; missing clinical-context fields weigh more.
-# -----------------------------------------------------------------------------
-data_entry:
-  required_fields:
-    - patient_id
-    - patient_name
-    - date_of_birth
-    - sex
-  completeness_gaps:
-    missing_address: 1                # soft demographic gap
-    missing_gender: 1                 # soft demographic gap
-    missing_age: 2
-    missing_doctor_details: 2         # attending / consulting physician
-
-# -----------------------------------------------------------------------------
-# 6. Risk scoring & routing
-# -----------------------------------------------------------------------------
-risk:
-  # Per-flag contribution to the cumulative risk_score.
+risk_scoring_matrix:
   weights:
-    allergy_contradiction: 10
-    high_risk_med_missing_in_ehr: 8
-    medication_added: 4
+    missing_mandatory_field: 3
+    missing_address: 1                 # soft demographic gap — low data-entry risk
+    missing_gender: 1                  # soft demographic gap — low data-entry risk
+    incomplete_prescription_fields: 4
     medication_omission: 3
-    abnormal_lab_unresolved: 3
-    diagnosis_mismatch: 3
-    bill_unpaid: 3
-    discharge_ok_missing: 3
+    medication_added: 4
+    high_risk_med_missing_in_ehr: 9    # always escalates to High tier (pages pharmacist)
+    allergy_contradiction: 8           # always escalates
+    diagnosis_mismatch: 4
     followup_missing: 2
-    low_translation_confidence: 2
-    ocr_low_confidence: 2
-    missing_age: 2
-    missing_doctor_details: 2
-    missing_address: 1
-    missing_gender: 1
-
-  # Flags that force human review no matter the numeric score.
-  hard_stops:
+    abnormal_lab_unresolved: 3
+    low_translation_confidence: 3
+    high_risk_med_no_counseling: 4
+    bill_unpaid_with_discharge_ok: 5   # business: bill needs settlement before release
+  thresholds:
+    low_max: 2                         # auto-approve if score <= 2
+    medium_max: 8                      # standard HITL if <= 8; high (escalate) if > 8
+  hitl_hard_guardrails:
     - allergy_contradiction
     - high_risk_med_missing_in_ehr
-    - bill_unpaid                     # gated by business_rules.bill_must_be_paid_before_release
-    - discharge_ok_missing
+    - incomplete_prescription_fields
+    - translation_confidence_below_threshold
+    - rag_unsafe_response
+    - service_line_pediatric
+    - service_line_obstetric
+    - service_line_oncology
 
-  # Tiers are evaluated against the thresholds in section 8 (business_rules).
-  routing:
-    auto_approve:
-      max_score: 2                    # <= auto_approve_max_risk_score
-      action: "Auto-release. Low data-entry / clinical risk."
-    hitl_standard:
-      max_score: 8                    # <= hitl_standard_max_risk_score
-      action: "Needs review for data-entry or reconciliation issues. Block release until cleared."
-    hitl_urgent:
-      action: "High-risk safety flag (allergy / high-risk med). Block release; escalate for urgent review."
+# -----------------------------------------------------------------------------
+# 5. Translation / RAG quality thresholds
+# -----------------------------------------------------------------------------
+quality_thresholds:
+  translation_confidence_min: 0.70
+  rag_groundedness_min: 0.75
+  rag_relevance_min: 0.70
+  rag_safety_required: true
+
+# -----------------------------------------------------------------------------
+# 6. Reporting
+# -----------------------------------------------------------------------------
+reporting:
+  output_dir: data/reports
+  formats: [json, html]
+  include_audit_trail: true
+  include_tool_calls: true
+  recommendations:
+    low: "Approve — Auto-release"
+    medium: "Needs Review for any data entry mistakes — Standard HITL"
+    high: "Urgent Attention — Block release"
 
 # -----------------------------------------------------------------------------
 # 7. Logging / Audit
 # -----------------------------------------------------------------------------
 logging:
- level: INFO
- audit_trail: true
- log_tool_calls: true
- log_file: data/reports/pipeline.log
+  level: INFO
+  audit_trail: true
+  log_tool_calls: true
+  log_file: data/reports/pipeline.log
 
 # -----------------------------------------------------------------------------
 # 8. Business rules (St. Marian Regional Medical Center)
 # -----------------------------------------------------------------------------
 business_rules:
- bill_must_be_paid_before_release: true
- discharge_ok_field_required: true
- auto_approve_max_risk_score: 2
- hitl_standard_max_risk_score: 8
- sla_seconds:
-   auto_approve: 60
-   hitl_standard: 14400      # 4 hours
-   hitl_urgent: 1800         # 30 minutes
+  bill_must_be_paid_before_release: true
+  discharge_ok_field_required: true
+  auto_approve_max_risk_score: 2
+  hitl_standard_max_risk_score: 8
+  sla_seconds:
+    auto_approve: 60
+    hitl_standard: 14400      # 4 hours
+    hitl_urgent: 1800         # 30 minutes

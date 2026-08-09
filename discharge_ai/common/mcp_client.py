@@ -33,6 +33,7 @@ from discharge_ai.common.config import (
     load_mcp_servers,
 )
 from discharge_ai.common.llm import complete, pick_model_for_hints
+from discharge_ai.common.rules import record_keys
 from discharge_ai.common.tracing import log_span
 
 # The HITL dashboard writes reviewer answers here; the elicitation callback
@@ -114,6 +115,23 @@ def _read_dashboard_answer(patient_id_hint: str) -> dict | None:
     return None
 
 
+def _match_requested_fields(saved: dict, properties: dict) -> dict:
+    """
+    Maps a saved answer onto the fields the server actually asked for.
+
+    The value may sit under one of the field's aliases - rules.yaml calls it
+    `follow_up_appointment` while the document parser stores
+    `follow_up_appointments` - so either spelling is accepted.
+    """
+    answer = {}
+    for field in properties:
+        for key in record_keys(field):
+            if saved.get(key) not in (None, ""):
+                answer[field] = saved[key]
+                break
+    return answer
+
+
 async def elicitation_callback(
     context: RequestContext,
     params: ElicitRequestParams,
@@ -133,11 +151,12 @@ async def elicitation_callback(
     cprint(f"[green_yellow]Fields asked:[/green_yellow] {list(properties.keys())}")
 
     # 1. answer coming from the HITL dashboard
-    saved = _read_dashboard_answer(message)
+    saved = _match_requested_fields(_read_dashboard_answer(message) or {}, properties)
     if saved:
         log_span("mcp-elicitation", "elicitation", "elicitation_callback",
                  inputs={"fields": list(properties.keys())},
-                 outputs={"action": "accept", "source": "dashboard"})
+                 outputs={"action": "accept", "source": "dashboard",
+                          "answered": sorted(saved)})
         return ElicitResult(action="accept", content=saved)
 
     # 2. console answer (only when a human is really sitting there)
