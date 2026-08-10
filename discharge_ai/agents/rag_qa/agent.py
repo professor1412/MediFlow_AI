@@ -32,14 +32,28 @@ from discharge_ai.common.config import (
     MCP_SECONDARY_URL,
     SESSIONS_DIR,
 )
-from discharge_ai.common.guardrails import GuardrailManager
+from discharge_ai.common.guardrails import RESTRICTED_PII, GuardrailManager
 from discharge_ai.common.llm import llmAgno
 from discharge_ai.common.mcp_client import get_mcp_prompt
+from discharge_ai.common.session_memory import (
+    history_answer,
+    is_history_question,
+    remember_question,
+)
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
 
 GUARDRAILS = GuardrailManager()
 SESSION_DB_FILE = str(SESSIONS_DIR / "agno_rag_sessions.db")
 NO_ANSWER = "I don't know - this information is not available in the patient records."
+
+# The three identifiers this assistant never hands out (contact details, the
+# Aadhaar number and the PAN number) get the same answer as an out-of-context
+# question: the data is simply not available here.
+NO_ANSWER_RESTRICTED = (
+    "I don't know - this data is not provided in the data. Contact details, "
+    "Aadhaar numbers and PAN numbers are withheld from this assistant; every "
+    "other part of the discharge record is open."
+)
 
 # The answer is streamed, so a name could be split over two tokens. The last
 # characters of the buffer are held back until the next token arrives, which
@@ -269,12 +283,45 @@ class ClinicalRAGQAAgent:
         # --- Guardrail: prompt injection -----------------------------------
         injection = GUARDRAILS.injection.check(question, trace_id)
         if injection["blocked"]:
+            remember_question(context_id, question, patient_id)
             yield {"type": "final", "answer": "This question was blocked by the "
                                               "prompt-injection guardrail.",
                    "prompt_injection": True, "patterns": injection["patterns"],
                    "sources": [], "rag_triad": {}, "trace_id": trace_id}
             return
         question = injection["sanitized"]
+
+        # --- Session memory: a question about the conversation itself -------
+        # It is answered from the question log of this session, never from the
+        # vector store - the records know nothing about what was asked before.
+        if is_history_question(question):
+            with SpanTimer(trace_id, "agent", "rag.session_memory") as span:
+                span.inputs = {"session_id": context_id}
+                answer = history_answer(context_id)
+                span.outputs = {"answer_chars": len(answer)}
+            remember_question(context_id, question, patient_id)
+            yield {"type": "token", "text": answer}
+            yield {"type": "final", "agent": "clinical_rag_qa_agent",
+                   "trace_id": trace_id, "question": question,
+                   "patient_id": patient_id, "answer": answer,
+                   "sources": [], "rag_triad": {}, "session_memory": True,
+                   "pii_masked": [], "prompt_injection": False}
+            return
+
+        remember_question(context_id, question, patient_id)
+
+        # --- Guardrail: restricted identifiers ------------------------------
+        # Contact details, Aadhaar and PAN are the only things withheld, so a
+        # question that asks for one is answered without touching the records.
+        restricted = GUARDRAILS.pii.asks_for_restricted(question, trace_id)
+        if restricted["restricted"]:
+            yield {"type": "token", "text": NO_ANSWER_RESTRICTED}
+            yield {"type": "final", "agent": "clinical_rag_qa_agent",
+                   "trace_id": trace_id, "question": question,
+                   "patient_id": patient_id, "answer": NO_ANSWER_RESTRICTED,
+                   "sources": [], "rag_triad": {}, "restricted_pii": restricted["terms"],
+                   "pii_masked": sorted(RESTRICTED_PII), "prompt_injection": False}
+            return
 
         # --- Role 2: retrieval ---------------------------------------------
         with SpanTimer(trace_id, "agent", "rag.retrieval") as span:
@@ -293,19 +340,16 @@ class ClinicalRAGQAAgent:
             for hit in ranked
         )
 
-        # --- Guardrail: PHI masking ----------------------------------------
-        # The identifiers are masked in the CONTEXT before the model sees it, so
-        # a generated answer cannot contain them in the first place. The answer
-        # is masked again on the way out as a second layer. The patient_id is a
-        # pseudonymous key and stays readable so the answer remains citable.
-        patient_names = GUARDRAILS.pii.names_in(raw_context)
-        context, pii_found = GUARDRAILS.pii.redact(
-            raw_context, patient_names=patient_names, trace_id=trace_id
-        )
+        # --- Guardrail: restricted identifiers ------------------------------
+        # Only contact details, Aadhaar and PAN are withheld. They are masked in
+        # the CONTEXT before the model sees them, so a generated answer cannot
+        # contain them in the first place, and masked again on the way out as a
+        # second layer. Everything else in the record - names, addresses, dates,
+        # diagnoses - stays readable for the whole hospital.
+        context, pii_found = GUARDRAILS.pii.redact_restricted(raw_context, trace_id)
 
         sources = [{"patient_id": hit.metadata.get("patient_id"),
-                    "file_name": _mask_file_name(hit.metadata.get("file_name", ""),
-                                                 patient_names),
+                    "file_name": hit.metadata.get("file_name", ""),
                     "doc_type": hit.metadata.get("doc_type")} for hit in ranked]
 
         if not context.strip():
@@ -325,7 +369,7 @@ class ClinicalRAGQAAgent:
             try:
                 async for token in generation.generate_stream(prompt, session_id=context_id):
                     answer_parts.append(token)
-                    delta, sent = _mask_delta("".join(answer_parts), sent, patient_names)
+                    delta, sent = _mask_delta("".join(answer_parts), sent)
                     if delta:
                         yield {"type": "token", "text": delta}
             except Exception as error:      # noqa: BLE001
@@ -338,7 +382,7 @@ class ClinicalRAGQAAgent:
             span.outputs = {"answer_chars": sum(len(part) for part in answer_parts),
                             "error": generation_failed}
 
-        answer, answer_pii = _mask_answer("".join(answer_parts), patient_names)
+        answer, answer_pii = _mask_answer("".join(answer_parts))
         delta = answer[sent:]
         if delta:
             yield {"type": "token", "text": delta}
@@ -371,12 +415,11 @@ class ClinicalRAGQAAgent:
             async for token in generation.generate_stream(retry_prompt,
                                                           session_id=context_id):
                 retry_parts.append(token)
-                delta, retry_sent = _mask_delta("".join(retry_parts), retry_sent,
-                                                patient_names)
+                delta, retry_sent = _mask_delta("".join(retry_parts), retry_sent)
                 if delta:
                     yield {"type": "token", "text": delta}
 
-            retry_answer, retry_pii = _mask_answer("".join(retry_parts), patient_names)
+            retry_answer, retry_pii = _mask_answer("".join(retry_parts))
             delta = retry_answer[retry_sent:]
             if delta:
                 yield {"type": "token", "text": delta}
@@ -426,25 +469,18 @@ def _clean_answer(text: str) -> str:
     return text.strip()
 
 
-def _mask_file_name(file_name: str, names: list[str]) -> str:
-    """'P1019_thomas_wright.txt' -> 'P1019_[REDACTED_NAME].txt'."""
-    masked, _ = GUARDRAILS.pii.redact(file_name or "", patient_names=names)
-    return masked
+def _mask_answer(text: str) -> tuple[str, list[str]]:
+    """Masks the restricted identifiers of the whole answer written so far."""
+    return GUARDRAILS.pii.redact_restricted(text or "")
 
 
-def _mask_answer(text: str, names: list[str]) -> tuple[str, list[str]]:
-    """Masks the identifiers of the whole answer written so far."""
-    return GUARDRAILS.pii.redact(text or "", patient_names=names)
-
-
-def _mask_delta(written_so_far: str, already_sent: int,
-                names: list[str]) -> tuple[str, int]:
+def _mask_delta(written_so_far: str, already_sent: int) -> tuple[str, int]:
     """
     Streaming version of the mask: returns the piece of the masked answer that
     has not been sent yet, holding back the last MASK_TAIL characters so an
     identifier split over two tokens is never streamed half-masked.
     """
-    masked, _ = _mask_answer(written_so_far, names)
+    masked, _ = _mask_answer(written_so_far)
     safe_end = max(0, len(masked) - MASK_TAIL)
     if safe_end <= already_sent:
         return "", already_sent

@@ -1,0 +1,38 @@
+================================================================
+ST. MARIAN REGIONAL MEDICAL CENTER
+Hospital Bill — Statement of Charges
+================================================================
+
+Invoice No.:       INV-2026-1001
+Patient ID:        P1001
+Patient Name:      Alice Johnson
+Hospital Name:     St. Marian Regional Medical Center
+Billing Date:      2026-07-24
+Due Date:          2026-08-23
+Currency:          USD
+
+----------------------------------------------------------------
+ITEMISED CHARGES
+----------------------------------------------------------------
+Code             Description                        Qty   Unit Price     Amount
+ROOM-WARD        Ward bed, 2A (4 nights)              4       340.00     1360.00
+PHARM-MET        Metformin 500 mg, 60 tablets        60         0.12        7.20
+PHARM-LIS        Lisinopril 10 mg, 30 tablets        30         0.18        5.40
+PHARM-ATO        Atorvastatin 20 mg, 30 tablets      30         0.22        6.60
+PHARM-ASA        Aspirin 81 mg, 30 tablets           30         0.05        1.50
+LAB-PANEL        Metabolic and lipid panel            1       180.00      180.00
+PROF-MD          Attending physician fee              1       540.00      540.00
+PROF-ENDO        Endocrinology consultation           1       220.00      220.00
+----------------------------------------------------------------
+                                            Subtotal:  2320.70
+                                                 Tax:   185.66
+                                        TOTAL DUE:      2506.36 USD
+
+Total Amount:      2506.36 USD
+Payment Status:    PAID
+Payment Method:    Health insurance + patient co-pay
+Insurance Guarantee Letter: IGL-2026-1001 (Springfield Health Assurance)
+
+Thank you for your payment. This receipt confirms the amounts above
+have been settled in full. Please keep it for your records.
+================================================================

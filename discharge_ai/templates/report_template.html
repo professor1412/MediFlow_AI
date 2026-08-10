@@ -4,12 +4,19 @@
   <meta charset="utf-8">
   <title>Discharge Audit Report - {{patient_id}}</title>
   <style>
+    /* The report is a standalone archived document: it always paints its own
+       light background, otherwise the dark text disappears when the viewer or
+       the dashboard iframe renders it on a dark page. */
+    html, body { background: #ffffff; }
     body   { font-family: Arial, Helvetica, sans-serif; margin: 24px; color: #222; }
     h1     { color: #1F3864; border-bottom: 3px solid #1F3864; padding-bottom: 6px; }
     h2     { color: #1F3864; margin-top: 26px; }
     table  { border-collapse: collapse; width: 100%; margin-top: 8px; }
     th, td { border: 1px solid #bbb; padding: 7px 9px; text-align: left; font-size: 14px; }
+    td     { background: #ffffff; color: #222; }
     th     { background: #1F3864; color: #fff; }
+    /* The audited figures - the numbers a reviewer scans for - stand out */
+    .value { color: #c62828; font-weight: bold; }
     .badge     { display:inline-block; padding:4px 12px; border-radius:12px; color:#fff; font-weight:bold; }
     .Low       { background:#2e7d32; }
     .Medium    { background:#ef6c00; }
@@ -25,17 +32,21 @@
 <h1>Discharge Audit &amp; Risk Report</h1>
 
 <div class="box">
-  <b>Patient:</b> {{patient_name}} ({{patient_id}}) &nbsp;|&nbsp;
+  <b>Patient:</b> <span class="value">{{patient_name}} ({{patient_id}})</span> &nbsp;|&nbsp;
   <b>Risk level:</b> <span class="badge {{risk_level}}">{{risk_level}}</span> &nbsp;|&nbsp;
-  <b>Risk score:</b> {{risk_score}} &nbsp;|&nbsp;
-  <b>Recommendation:</b> {{recommendation}} &nbsp;|&nbsp;
-  <b>Discharge blocked:</b> {{discharge_blocked}}
+  <b>Risk score:</b> <span class="value">{{risk_score}}</span> &nbsp;|&nbsp;
+  <b>Recommendation:</b> <span class="value">{{recommendation}}</span> &nbsp;|&nbsp;
+  <b>Discharge blocked:</b> <span class="value">{{discharge_blocked}}</span>
 </div>
 
 <h2>1. Completeness</h2>
 <table>
   <tr><th>Completeness score</th><th>Missing blocking fields</th><th>Missing optional fields</th></tr>
-  <tr><td>{{completeness_score}} %</td><td>{{missing_blocking}}</td><td>{{missing_optional}}</td></tr>
+  <tr>
+    <td class="value">{{completeness_score}} %</td>
+    <td class="value">{{missing_blocking}}</td>
+    <td class="value">{{missing_optional}}</td>
+  </tr>
 </table>
 
 <h2>2. EHR cross-validation issues</h2>
@@ -53,13 +64,13 @@
 <h2>4. Bill</h2>
 <table>
   <tr><th>Total amount</th><th>Payment status</th></tr>
-  <tr><td>{{total_amount}}</td><td>{{payment_status}}</td></tr>
+  <tr><td class="value">{{total_amount}}</td><td class="value">{{payment_status}}</td></tr>
 </table>
 
 <h2>5. Translation</h2>
 <table>
   <tr><th>Source language</th><th>Translation confidence</th></tr>
-  <tr><td>{{language}}</td><td>{{translation_confidence}}</td></tr>
+  <tr><td class="value">{{language}}</td><td class="value">{{translation_confidence}}</td></tr>
 </table>
 
 <h2>6. Audit trail</h2>

@@ -17,9 +17,54 @@ from rich import print as cprint
 
 from discharge_ai.common.config import VECTOR_DB_DIR
 from discharge_ai.common.documents import list_patient_ids, read_patient_file_texts
+from discharge_ai.common.hitl import read_feedback
 from discharge_ai.common.llm import embedding_model
+from discharge_ai.common.mcp_client import ELICITATION_INBOX, read_elicitation_answer
 
 INDEX_NAME = "discharge_docs"
+
+
+def corrections_text(patient_id: str) -> str:
+    """
+    What the human reviewer added on the HITL dashboard, as one readable block.
+
+    A field the reviewer typed into the elicitation form only lives in the
+    feedback files - the discharge letter still says `"address": null`. Without
+    this the Q&A would keep answering "not in the records" for a value a human
+    has already supplied, which reads as a bug to everyone using it.
+    """
+    answers = read_elicitation_answer(patient_id)
+    feedback = read_feedback(patient_id)
+    if not answers and not feedback:
+        return ""
+
+    lines = [f"REVIEWER CORRECTIONS - {patient_id}",
+             "Values supplied by the human reviewer on the HITL dashboard. They "
+             "override what the discharge documents say.", ""]
+
+    for field, value in answers.items():
+        lines.append(f"{field.replace('_', ' ')}: {value}")
+
+    medications = [med for med in (feedback.get("medications") or [])
+                   if isinstance(med, dict) and med.get("medicine_name")]
+    if medications:
+        lines += ["", "Corrected discharge prescription:"]
+        lines += [
+            "  " + " | ".join(
+                f"{key}: {value}" for key, value in med.items()
+                if value not in (None, "")
+            )
+            for med in medications
+        ]
+
+    if feedback.get("decision"):
+        lines += ["", f"Reviewer decision: {feedback['decision']} "
+                      f"(risk set to {feedback.get('risk_override', '-')}) "
+                      f"on {feedback.get('saved_at', 'an earlier review')}"]
+    if feedback.get("comment"):
+        lines.append(f"Reviewer note: {feedback['comment']}")
+
+    return "\n".join(lines)
 
 
 def build_documents() -> list[Document]:
@@ -38,6 +83,21 @@ def build_documents() -> list[Document]:
                         "file_name": entry["file_name"],
                         "format": entry["format"],
                         "source": entry["file_path"],
+                    },
+                )
+            )
+
+        corrections = corrections_text(patient_id)
+        if corrections:
+            documents.append(
+                Document(
+                    page_content=corrections,
+                    metadata={
+                        "patient_id": patient_id,
+                        "doc_type": "reviewer_correction",
+                        "file_name": f"{patient_id}_reviewer_corrections",
+                        "format": "hitl",
+                        "source": str(ELICITATION_INBOX),
                     },
                 )
             )
@@ -73,13 +133,28 @@ def build_index(force: bool = False) -> FAISS:
 
 
 _store: FAISS | None = None
+_store_stamp: float = 0.0
+
+
+def index_stamp() -> float:
+    """When the index on disk was last written (0.0 when there is none)."""
+    index_file = VECTOR_DB_DIR / INDEX_NAME / "index.faiss"
+    return index_file.stat().st_mtime if index_file.exists() else 0.0
 
 
 def get_store() -> FAISS:
-    """The FAISS store, built on first use and then kept in memory."""
-    global _store
-    if _store is None:
+    """
+    The FAISS store, built on first use and then kept in memory.
+
+    It is reloaded whenever the index on disk is newer than the one in memory:
+    the dashboard re-indexes in its own process after a document upload, and
+    this agent has to answer from the new documents without a restart.
+    """
+    global _store, _store_stamp
+    stamp = index_stamp()
+    if _store is None or stamp > _store_stamp:
         _store = build_index()
+        _store_stamp = index_stamp()
     return _store
 
 

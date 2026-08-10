@@ -52,11 +52,22 @@ FIELD_ALIASES: dict[str, list[str]] = {
 }
 
 # rules.yaml only describes the discharge record and the prescription table.
-# The two supporting document types keep their field list here.
+# The two supporting document types (spec Table 3), with the same fallback the
+# discharge list has, so an older rules.yaml still validates them.
 OTHER_DOC_FIELDS: dict[str, list[str]] = {
-    "lab_report": ["patient_id", "vendor_name", "lab_name", "report_date", "tests"],
-    "bill": ["patient_id", "hospital_name", "billing_date", "line_items",
-             "total_amount", "payment_status"],
+    "lab_report": list(RULES.get("mandatory_lab_report_fields", [])
+                       or ["patient_id", "vendor_name", "lab_name", "report_date",
+                           "tests"]),
+    "bill": list(RULES.get("mandatory_bill_fields", [])
+                 or ["patient_id", "hospital_name", "billing_date", "line_items",
+                     "total_amount", "payment_status"]),
+}
+
+# rules.yaml -> blocking_fields (spec Table 3, "Blocking If Missing"). A gap in
+# one of these stops the discharge; every other mandatory gap is only scored.
+BLOCKING_FIELDS: dict[str, list[str]] = {
+    doc_type: list(fields)
+    for doc_type, fields in (RULES.get("blocking_fields", {}) or {}).items()
 }
 
 # Types for the Pydantic schema that the MCP Elicitation primitive builds on
@@ -72,6 +83,8 @@ FIELD_TYPES: dict[str, str] = {
     "discharge_date": "string",
     "ward": "string",
     "bed_no": "string",
+    "discharge_approved": "boolean",
+    "discharge_approved_by": "string",
 }
 
 
@@ -87,6 +100,13 @@ def mandatory_fields(doc_type: str) -> list[str]:
     if doc_type == "prescription":
         return MANDATORY_PRESCRIPTION_FIELDS
     return OTHER_DOC_FIELDS.get(doc_type, [])
+
+
+def blocking_fields(doc_type: str) -> list[str]:
+    """The fields of one document type whose absence blocks the discharge."""
+    if doc_type == "doctor_report":
+        doc_type = "discharge_report"
+    return BLOCKING_FIELDS.get(doc_type, [])
 
 
 def field_types(fields: list[str]) -> dict[str, str]:

@@ -111,14 +111,22 @@ async def risk_node(state: ValidatorState) -> dict:
         completeness_after = state["completeness"].get("completeness_after", {})
         for field in completeness_after.get("missing_fields", []):
             extra_flags.append(missing_field_flag(field))
-        if completeness_after.get("prescription_completeness", {}).get("incomplete_rows"):
+        prescriptions = completeness_after.get("prescription_completeness", {})
+        if prescriptions.get("blocking_rows"):
             extra_flags.append("incomplete_prescription_fields")
+        elif prescriptions.get("incomplete_rows"):
+            extra_flags.append("missing_mandatory_field")
         if state["completeness"].get("elicitation_action") in ("decline", "cancel"):
             extra_flags.append("missing_mandatory_field")
 
+        # The record this graph is working on is scored - not the documents on
+        # disk. When a reviewer strikes a medicine off the prescription and
+        # re-runs the check, the score has to follow the correction.
         risk = await call_mcp_tool(
             "calculate_risk_score",
-            {"patient_id": state["patient_id"], "extra_flags": ",".join(extra_flags)},
+            {"patient_id": state["patient_id"],
+             "extra_flags": ",".join(extra_flags),
+             "record_json": json.dumps(state.get("record", {}), default=str)},
         )
         span.outputs = {"risk_level": risk.get("risk_level"),
                         "risk_score": risk.get("risk_score")}
@@ -261,6 +269,8 @@ class ClinicalValidationAgent:
             "completeness_score": completeness_after.get("completeness_score"),
             "missing_blocking": completeness_after.get("missing_blocking", []),
             "missing_optional": completeness_after.get("missing_optional", []),
+            "supporting_documents": final_state["completeness"].get(
+                "supporting_documents", {}),
             "elicitation_action": final_state["completeness"].get("elicitation_action"),
             "issues": final_state["validation"].get("issues", []),
             "risk": final_state.get("risk", {}),

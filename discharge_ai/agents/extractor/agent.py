@@ -30,7 +30,11 @@ from rich import print as cprint
 from discharge_ai.common.llm import llmAWS
 from discharge_ai.common.mcp_client import call_mcp_tool, get_mcp_prompt, read_mcp_resource
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
-from discharge_ai.mcp_servers.clinical_logic import merge_records, parse_document
+from discharge_ai.mcp_servers.clinical_logic import (
+    canonical_med_name,
+    merge_records,
+    parse_document,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -130,6 +134,15 @@ DOCUMENTS:
         if key not in record or record[key] in (None, "", [], {}):
             record[key] = value
 
+    # The top-level merge above cannot repair the prescription table: the LLM
+    # returns it with columns dropped (`remarks`, `total_quantity`), the key is
+    # therefore not empty and the complete rows of the parse are never used.
+    # An incomplete row is a hard guardrail, so the columns are healed here.
+    healed = _merge_medication_rows(record.get("medications"),
+                                    fallback.get("medications"))
+    if healed:
+        record["medications"] = healed
+
     record["patient_id"] = record.get("patient_id") or state["patient_id"]
     cprint(f"[cyan1]Extractor:[/cyan1] extracted {len(record)} fields")
     return {"record": record, "attempts": state.get("attempts", 0) + 1,
@@ -171,6 +184,40 @@ def _flatten_record(record: dict) -> dict:
         elif key not in flat or flat[key] in (None, "", [], {}):
             flat[key] = value
     return flat
+
+
+def _merge_medication_rows(llm_rows, parsed_rows) -> list:
+    """
+    Fills the prescription columns the LLM dropped with the values of the
+    rule-based parse of the same document.
+
+    A row is only completed from its own counterpart: rows are matched on
+    `sl_no` first and on the canonical medicine name second. A row that
+    matches neither is left exactly as the LLM returned it - copying the
+    remarks of one medicine onto another would be worse than a gap.
+    """
+    llm_rows = [row for row in (llm_rows or []) if isinstance(row, dict)]
+    parsed_rows = [row for row in (parsed_rows or []) if isinstance(row, dict)]
+    if not parsed_rows:
+        return llm_rows
+    if not llm_rows:
+        return parsed_rows
+
+    by_sl_no = {str(row.get("sl_no")): row for row in parsed_rows
+                if row.get("sl_no") not in (None, "")}
+    by_name = {canonical_med_name(str(row.get("medicine_name") or "")): row
+               for row in parsed_rows if row.get("medicine_name")}
+
+    merged = []
+    for row in llm_rows:
+        name = canonical_med_name(str(row.get("medicine_name") or row.get("name") or ""))
+        source = by_sl_no.get(str(row.get("sl_no"))) or by_name.get(name) or {}
+        filled = dict(row)
+        for key, value in source.items():
+            if filled.get(key) in (None, "", [], {}):
+                filled[key] = value
+        merged.append(filled)
+    return merged
 
 
 def _json_from_answer(answer: str) -> dict:

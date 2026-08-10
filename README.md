@@ -5,7 +5,7 @@ Capstone implementation for **St. Marian Regional Medical Center**.
 Six AI agents built on **three frameworks** (LangGraph, Google ADK, Agno) talk to each
 other over the **A2A protocol** and to **two MCP servers** that expose all **six MCP
 primitives**, with **Responsible-AI guardrails**, **LangFuse tracing**, a **Gradio**
-orchestrator UI and a five-page **Streamlit HITL dashboard**.
+orchestrator UI and a six-page **Streamlit HITL dashboard**.
 
 ---
 
@@ -107,7 +107,7 @@ discharge_ai/
 │   ├── summary/               Google ADK, streaming                   :8104
 │   └── rag_qa/                Agno, streaming, FAISS + SQLite         :8105
 ├── host/                      ADK host agent + Gradio UI              :8083
-├── dashboard/streamlit_app.py HITL dashboard, 5 pages                 :8501
+├── dashboard/streamlit_app.py HITL dashboard, 6 pages                 :8501
 ├── templates/                 HTML audit report template
 └── verify_system.py           35 automated requirement checks
 ```
@@ -157,12 +157,20 @@ Indexing, Retrieval, Augmentation, Generation (prompt fetched with
 
 ## 6. Validation rules
 
-Completeness (`configs/rules.yaml -> mandatory_clinical_fields` and
-`mandatory_prescription_fields`): every mandatory clinical field that is empty is scored
-with `missing_mandatory_field` (the soft demographic gaps `missing_address` and
+Completeness (`configs/rules.yaml`): the discharge letter is checked against
+`mandatory_clinical_fields`, the prescription table against
+`mandatory_prescription_fields`, and the lab report and bill against
+`mandatory_lab_report_fields` / `mandatory_bill_fields` — the last two only for a patient
+who actually has that document.
+
+`blocking_fields` (spec Table 3) says which gaps stop a discharge outright: the summary
+is never generated and HITL must intervene. Everything else that is empty is scored with
+`missing_mandatory_field` (the soft demographic gaps `missing_address` and
 `missing_gender` carry their own smaller weight) and triggers an **MCP elicitation** to
-the reviewer. A prescription row with a gap raises `incomplete_prescription_fields`,
-which is one of the `hitl_hard_guardrails` and stops the pipeline.
+the reviewer. A prescription row missing one of its four blocking columns
+(`medicine_name`, `strength`, `frequency`, `route`) raises
+`incomplete_prescription_fields`, one of the `hitl_hard_guardrails`; a missing remark or
+quantity is a scored gap, not a stop.
 
 Cross-validation against the Mock EHR:
 
@@ -197,11 +205,16 @@ discharge summary after the reviewer records **Approve** on the HITL Corrections
 A **Reject** withdraws the summary permanently — both the dashboard and the Summary
 Generator Agent refuse the request.
 
-**PHI masking**: the RAG Q&A answers are masked. Patient names, addresses, dates of
-birth and contact details are replaced with `[REDACTED_*]` placeholders in the retrieved
-context *before* the model sees it, again on the answer, and in the source file names.
-Patients stay identifiable by their pseudonymous `patient_id`; clinician names are kept
-because the reviewer needs them.
+**Restricted identifiers in the Q&A**: the assistant is open to the whole hospital, so
+the clinical record can be read in full — names, addresses, diagnoses, medicines, bills.
+Three identifiers are the exception: **contact details, the Aadhaar number and the PAN
+number**. They are replaced with `[REDACTED_*]` in the retrieved context *before* the
+model sees it and again on the answer, and a question that asks for one is answered with
+*"I don't know — this data is not provided in the data"* without touching the records.
+
+**Session memory**: the Q&A keeps the questions of one conversation in SQLite
+(`data/sessions/rag_question_log.db`), so "what was my previous question?" is answered
+from that log rather than from the vector store.
 
 ---
 
@@ -222,7 +235,7 @@ because the reviewer needs them.
 
 | Guardrail | Trigger | Action |
 |---|---|---|
-| `PIIRedactor` | patient name, address, date of birth, phone, Aadhaar, PAN, email, MRN | masked in the RAG context, answer, source file names and logs |
+| `PIIRedactor` | contact details, Aadhaar, PAN in the Q&A; the full set (name, address, date of birth, MRN) for logs and exports | masked in the RAG context and answer; a question asking for one is refused |
 | `HallucinationChecker` | RAG answer below `quality_thresholds.rag_groundedness_min` (LLM-as-judge) | blocked, regenerated once |
 | `RAGSafetyGate` | still ungrounded after the retry | `rag_unsafe_response` (hard guardrail) |
 | `PromptInjectionGuard` | injection patterns in a user question | rejected and logged |

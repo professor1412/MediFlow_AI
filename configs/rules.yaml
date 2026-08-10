@@ -26,6 +26,8 @@ mandatory_clinical_fields:
   - allergies
   - follow_up_appointment
   - discharge_instructions
+  - discharge_approved_by
+  - discharge_approved
 
 # Every discharge prescription row must populate these columns.
 # Validated by Clinical Data Completeness Agent; gaps trigger HITL.
@@ -39,6 +41,46 @@ mandatory_prescription_fields:
   - period
   - remarks
   - total_quantity
+
+# The mandatory fields of the two supporting documents (spec Table 3). They are
+# only checked for a patient who actually has that document.
+mandatory_lab_report_fields:
+  - patient_id
+  - vendor_name
+  - lab_name
+  - report_date
+  - tests
+
+mandatory_bill_fields:
+  - patient_id
+  - hospital_name
+  - billing_date
+  - line_items
+  - total_amount
+  - payment_status
+
+# Blocking fields (spec Table 3, column "Blocking If Missing"). A gap here stops
+# the discharge outright - the summary is never auto-generated and HITL has to
+# intervene. Every other mandatory gap is scored through the risk matrix instead.
+blocking_fields:
+  discharge_report:
+    - patient_id
+    - patient_name
+    - discharge_diagnosis
+    - discharge_approved
+    - medications
+  lab_report:
+    - patient_id
+    - tests
+  bill:
+    - patient_id
+    - total_amount
+    - payment_status
+  prescription:
+    - medicine_name
+    - strength
+    - frequency
+    - route
 
 # -----------------------------------------------------------------------------
 # 2. Normalization standards  (used by Translation & Normalization Agent)

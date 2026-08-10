@@ -33,6 +33,30 @@ PII_PATTERNS = {
     "mrn": re.compile(r"\bMRN[:\s-]*\w+\b", re.IGNORECASE),
 }
 
+# The Q&A assistant is open to the whole hospital, so a reviewer may read the
+# clinical record in full - only the three identifiers that are never needed to
+# judge a discharge are withheld: contact details, the Aadhaar number and the
+# PAN number. `restricted` names them for the RAG agent, which also refuses to
+# answer a question that asks for one of them.
+RESTRICTED_PII = ("phone", "email", "aadhaar", "pan")
+
+# 'Phone: 9876543210' hides the number, but 'Phone: ask the ward' would still
+# leak a contact route, so the labelled line is masked whatever it says.
+CONTACT_LABELS = {
+    "phone": r"phone|mobile|contact(?:[ _]number)?|tel(?:ephone)?|telefoon|"
+             r"tel[eé]fono|फ़ोन|फोन|मोबाइल",
+    "email": r"e-?mail|correo|ई-?मेल",
+    "aadhaar": r"aadhaar|aadhar|आधार",
+    "pan": r"pan(?:[ _]?(?:no|number|card))?|पैन",
+}
+
+# A question that goes fishing for one of the restricted identifiers.
+RESTRICTED_QUESTION = re.compile(
+    r"\b(aadhaar|aadhar|\bpan\b|pan[ _]?(?:no|number|card)|phone|mobile|"
+    r"contact(?:\s*(?:number|details?|info\w*))?|telephone|e-?mail)\b",
+    re.IGNORECASE,
+)
+
 # Direct patient identifiers are recognised by their label, in every language of
 # the dataset, and masked whatever the value says. The clinician names stay
 # readable: they are staff, not patient PHI, and the reviewer needs them.
@@ -47,11 +71,16 @@ PII_LABELS = {
 # 'Label: value' and '"label": "value"' both appear in the indexed documents;
 # excluding the quote from the value ends a JSON string at the right place and
 # still takes a plain-text line to its end.
-LABELLED_PII = {
-    label: re.compile(rf'(?im)^([ \t]*"?(?:{alternatives})"?[ \t]*[:=][ \t]*"?)'
+def _labelled_pattern(alternatives: str) -> re.Pattern:
+    return re.compile(rf'(?im)^([ \t]*"?(?:{alternatives})"?[ \t]*[:=][ \t]*"?)'
                       rf'([^"\n]+)')
-    for label, alternatives in PII_LABELS.items()
-}
+
+
+LABELLED_PII = {label: _labelled_pattern(alternatives)
+                for label, alternatives in PII_LABELS.items()}
+
+LABELLED_CONTACT = {label: _labelled_pattern(alternatives)
+                    for label, alternatives in CONTACT_LABELS.items()}
 
 # Letter runs of a name, so 'रोहन गुप्ता (Rohan Gupta)' also masks 'Rohan'
 # further down the text and inside 'P1021_rohan_gupta.json'.
@@ -63,7 +92,8 @@ class PIIRedactor:
 
     name = "PIIRedactor"
 
-    def _labelled(self, text: str) -> tuple[str, list[str], list[str]]:
+    def _labelled(self, text: str,
+                  patterns: dict | None = None) -> tuple[str, list[str], list[str]]:
         """Masks every 'Patient Name: ...' style line and collects the names."""
         found, names = [], []
 
@@ -78,9 +108,50 @@ class PIIRedactor:
                 return f"{match.group(1)}[REDACTED_{label.upper()}]"
             return replace
 
-        for label, pattern in LABELLED_PII.items():
+        for label, pattern in (patterns or LABELLED_PII).items():
             text = pattern.sub(_mask(label), text)
         return text, found, names
+
+    def redact_restricted(self, text: str,
+                          trace_id: str | None = None) -> tuple[str, list[str]]:
+        """
+        The narrow mask of the Q&A assistant: contact details, Aadhaar number
+        and PAN number, and nothing else. The clinical record stays readable -
+        an administrator has to be able to check an answer against the notes -
+        while the three identifiers that no discharge decision needs are held
+        back both in the retrieved context and in the answer.
+        """
+        if not text:
+            return "", []
+
+        clean, found, _ = self._labelled(text, LABELLED_CONTACT)
+
+        for label in RESTRICTED_PII:
+            pattern = PII_PATTERNS[label]
+            if pattern.search(clean):
+                found.append(label)
+                clean = pattern.sub(f"[REDACTED_{label.upper()}]", clean)
+
+        if trace_id:
+            log_span(trace_id, "guardrail", self.name,
+                     inputs={"chars": len(text), "mode": "restricted"},
+                     outputs={"redacted": sorted(set(found))})
+        return clean, sorted(set(found))
+
+    def asks_for_restricted(self, query: str, trace_id: str | None = None) -> dict:
+        """
+        True when the question itself goes after a restricted identifier. Those
+        are answered with the standard 'I don't know' line: the value is not
+        available to this assistant, whatever the documents contain.
+        """
+        matched = sorted({match.group(0).lower()
+                          for match in RESTRICTED_QUESTION.finditer(query or "")})
+        result = {"restricted": bool(matched), "terms": matched}
+        if trace_id and matched:
+            log_span(trace_id, "guardrail", self.name,
+                     inputs={"query": (query or "")[:200], "mode": "restricted_question"},
+                     outputs=result)
+        return result
 
     def redact(self, text: str, patient_name: str | None = None,
                patient_names: list[str] | None = None,

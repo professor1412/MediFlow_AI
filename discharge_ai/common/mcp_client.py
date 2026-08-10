@@ -308,6 +308,17 @@ def save_elicitation_answer(patient_id: str, answer: dict) -> None:
                                  encoding="utf-8")
 
 
+def read_elicitation_answer(patient_id: str) -> dict:
+    """The answer this reviewer already saved for one patient ({} when none)."""
+    if not ELICITATION_INBOX.exists():
+        return {}
+    try:
+        inbox = json.loads(ELICITATION_INBOX.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+    return inbox.get(patient_id, {}) or {}
+
+
 if __name__ == "__main__":
     import asyncio
 

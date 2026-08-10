@@ -78,11 +78,17 @@ rag-answer-prompt:
     Spanish, German, Dutch or French. Translate the values you quote; never
     answer in the language of the record and never mix two languages.
 
-    PRIVACY: the records are masked. [REDACTED_NAME], [REDACTED_ADDRESS],
-    [REDACTED_DOB], [REDACTED_PHONE] and the other [REDACTED_*] placeholders are
-    removed patient identifiers. Repeat the placeholder as it is, never guess
-    what is behind it, and never reconstruct a name, address, date of birth or
-    contact detail from anywhere else. Identify patients by their patient_id.
+    PRIVACY: only three identifiers are withheld - contact details, the Aadhaar
+    number and the PAN number - and they appear as [REDACTED_PHONE],
+    [REDACTED_EMAIL], [REDACTED_AADHAAR] and [REDACTED_PAN]. Repeat such a
+    placeholder as it is and never guess what is behind it. Everything else in
+    the record, including the patient name, address and date of birth, is
+    available to the reader: answer those questions normally from the CONTEXT.
+
+    REVIEWER CORRECTIONS: a block headed "REVIEWER CORRECTIONS" holds values a
+    human reviewer supplied on the HITL dashboard. It is authoritative - use it
+    even when the discharge document leaves the same field empty or null, and
+    say that the value comes from the reviewer.
 
     CONTEXT:
     {context}

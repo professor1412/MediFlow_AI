@@ -103,9 +103,17 @@ def summary_release_gate(patient_id: str, risk: dict | None = None) -> dict:
                 "reason": f"{patient_id} has not been checked yet. Run the safety "
                           f"check first, or approve the case on the Review page."}
 
-    reason = ("released after the reviewer approved the case" if decision == APPROVE
-              else f"risk {risk_level or 'Low'} and nothing blocking")
-    return {**result, "allowed": True, "reason": reason}
+    if decision == APPROVE and feedback.get("override_of_blocked_discharge"):
+        reason = (f"released because the reviewer deliberately overrode a blocked "
+                  f"discharge on {feedback.get('saved_at', 'an earlier review')}"
+                  + (f": “{feedback['comment']}”" if feedback.get("comment") else ""))
+    elif decision == APPROVE:
+        reason = "released after the reviewer approved the case"
+    else:
+        reason = f"risk {risk_level or 'Low'} and nothing blocking"
+    return {**result, "allowed": True, "reason": reason,
+            "override_of_blocked_discharge": bool(
+                feedback.get("override_of_blocked_discharge"))}
 
 
 if __name__ == "__main__":

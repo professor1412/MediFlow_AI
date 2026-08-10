@@ -1,0 +1,61 @@
+================================================================
+ST. MARIAN REGIONAL MEDICAL CENTER  —  DISCHARGE SUMMARY
+================================================================
+
+Patient ID:           P1001
+Patient Name:         Alice Johnson
+Date of Birth:        1968-03-14
+Sex:                  Female
+Gender:               Female
+Age:                  58
+Address:              14 Willow Bend Road, Springfield, IL 62711
+Admission Date:       2026-07-20
+Discharge Date:       2026-07-24
+Ward:                 2A
+Bed No.:              07
+Service Line:         General Medicine
+Attending Physician:  Dr. Rachel Greene, MD
+Consulting Doctors:   Dr. Patel (Endocrinology); Dr. Osei (Primary Care)
+Language of Record:   English
+Discharge OK:         YES
+
+----------------------------------------------------------------
+DISCHARGE DIAGNOSIS
+----------------------------------------------------------------
+1. Type 2 Diabetes Mellitus (T2DM) — ICD-10: E11.9
+2. Essential Hypertension (HTN)   — ICD-10: I10
+
+----------------------------------------------------------------
+ALLERGIES
+----------------------------------------------------------------
+- Sulfa drugs (sulfonamides) — documented rash. No sulfonamide prescribed.
+
+----------------------------------------------------------------
+DISCHARGE PRESCRIPTIONS
+----------------------------------------------------------------
+Sl.No | Medicine Name | Strength | Dosage | Frequency | Route | Period | Remarks | Total Qty
+1 | Metformin | 500 mg | 1 tablet | BID | ORAL | 30 days | With meals | 60
+2 | Lisinopril | 10 mg | 1 tablet | QD | ORAL | 30 days | Monitor blood pressure | 30
+3 | Atorvastatin | 20 mg | 1 tablet | QHS | ORAL | 30 days | At bedtime | 30
+4 | Aspirin | 81 mg | 1 tablet | QD | ORAL | 30 days | Cardioprotective | 30
+
+----------------------------------------------------------------
+FOLLOW-UP APPOINTMENT
+----------------------------------------------------------------
+- Endocrinology clinic on 2026-08-04 with Dr. Patel (within 14 days).
+- Primary care review on 2026-07-31 with Dr. Osei.
+
+----------------------------------------------------------------
+DISCHARGE INSTRUCTIONS
+----------------------------------------------------------------
+- HbA1c is above target at 7.4% — continue Metformin and recheck in 3 months.
+- LDL cholesterol is raised at 132 mg/dL — continue Atorvastatin nightly.
+- Follow the diabetic diet and walk 30 minutes five times a week.
+- Record blood pressure and blood glucose daily and bring the log to clinic.
+- Return to the emergency department for chest pain, severe breathlessness,
+  or a blood glucose reading above 300 mg/dL.
+- Pharmacist counseling completed for all four medications at discharge.
+
+================================================================
+End of Document — generated 2026-07-24 11:40 IST
+================================================================

@@ -534,11 +534,28 @@ async def clinical_rules_engine_tool(
         # Re-check after the reviewer filled fields in
         completeness_after = check_completeness(record, doc_type)
 
+        # Spec Table 3 covers three document types, not only the discharge
+        # report. The lab report and the bill are checked against their own
+        # field lists - but only for a patient who actually has that document,
+        # so a discharge without labs is not blocked for missing lab values.
+        supporting = {}
+        present = {kind for kind, files in list_patient_files(patient_id).items()
+                   if files}
+        for other in ("lab_report", "bill"):
+            if other in present:
+                supporting[other] = check_completeness(record, other)
+                completeness_after["missing_blocking"] += [
+                    f"{other.replace('_', ' ')}: {field}"
+                    for field in supporting[other]["missing_blocking"]
+                ]
+        completeness_after["blocked"] = bool(completeness_after["missing_blocking"])
+
         result = {
             "patient_id": patient_id,
             "doc_type": doc_type,
             "completeness_before": completeness,
             "completeness_after": completeness_after,
+            "supporting_documents": supporting,
             "elicitation_action": elicitation_action,
             "elicited_values": elicited_values,
             "blocked": completeness_after["blocked"],

@@ -221,7 +221,16 @@ JSON_KEY_ALIASES = {
     # lab reports
     "vendor": "vendor_name",
     "laboratory": "lab_name",
+    "performing_lab": "lab_name",
+    "laboratory_results": "tests",
+    "lab_results": "tests",
+    "test_results": "tests",
 }
+
+# 'DISCHARGE DIAGNOSIS' is a section header because it is written in capitals;
+# '---- Laboratory Results ----' is one because it is fenced. A bullet line
+# ('- take with food') is not, which is why both fences are required.
+DECORATED_HEADER = re.compile(r"^[-=~*]{2,}\s*(.+?)\s*[-=~*]{2,}$")
 
 MEDICATION_ROW = re.compile(
     r"^\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*"
@@ -231,6 +240,16 @@ MEDICATION_ROW = re.compile(
 
 def _clean(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").strip())
+
+
+def _section_header(line: str) -> str:
+    """The section this line opens, upper-cased, or '' when it opens none."""
+    if ":" in line:
+        return ""
+    fenced = DECORATED_HEADER.match(line)
+    if fenced:
+        return _clean(fenced.group(1)).upper()
+    return line if line.isupper() else ""
 
 
 def parse_document(text: str, doc_type: str) -> dict:
@@ -268,8 +287,9 @@ def parse_document(text: str, doc_type: str) -> dict:
             continue
 
         # Remember which section we are in (DISCHARGE DIAGNOSIS, ALLERGIES, ...)
-        if line_stripped.isupper() and ":" not in line_stripped:
-            section = line_stripped
+        header = _section_header(line_stripped)
+        if header:
+            section = header
             continue
 
         # 'Label: value' lines
@@ -341,9 +361,12 @@ def check_prescription_completeness(record: dict) -> dict:
     rules.yaml: "every discharge prescription row must populate these columns".
 
     A row with a gap raises `incomplete_prescription_fields`, which is one of
-    the hitl_hard_guardrails - such a case can never be auto-released.
+    the hitl_hard_guardrails - such a case can never be auto-released. Only the
+    four columns of rules.yaml -> blocking_fields.prescription (spec Table 3)
+    actually stop the discharge; a missing remark is a gap, not a stop.
     """
     required = rules.MANDATORY_PRESCRIPTION_FIELDS
+    blocking = rules.blocking_fields("prescription")
     rows = [med for med in (record.get("medications") or []) if isinstance(med, dict)]
 
     incomplete = []
@@ -354,12 +377,15 @@ def check_prescription_completeness(record: dict) -> dict:
                 "sl_no": row.get("sl_no", index + 1),
                 "medicine_name": _field_value(row, "medicine_name") or "?",
                 "missing_fields": missing,
+                "blocking_fields": [field for field in missing if field in blocking],
             })
 
     return {
         "required_fields": required,
+        "blocking_fields": blocking,
         "row_count": len(rows),
         "incomplete_rows": incomplete,
+        "blocking_rows": [row for row in incomplete if row["blocking_fields"]],
         "complete": not incomplete,
     }
 
@@ -368,25 +394,29 @@ def check_completeness(record: dict, doc_type: str = "discharge_report") -> dict
     """
     Compares one document record against the mandatory field list of rules.yaml.
 
-    rules.yaml no longer ships a per-document `blocking` list: a gap is blocking
-    when the flag it raises is one of risk_scoring_matrix.hitl_hard_guardrails.
-    For the discharge record that is the prescription table
-    (`incomplete_prescription_fields`); the demographic and clinical gaps are
-    scored through the risk matrix instead (`missing_mandatory_field`, with the
-    smaller weights of `missing_address` / `missing_gender`).
+    rules.yaml -> blocking_fields lists the gaps that stop a discharge outright
+    (spec Table 3, "Blocking If Missing"). Everything else that is mandatory is
+    a scored gap, not a stop: it raises `missing_mandatory_field` in the risk
+    matrix (with the smaller weights of `missing_address` / `missing_gender`)
+    and can be filled in by the reviewer through the Elicitation form.
     """
     required = rules.mandatory_fields(doc_type)
+    blocking = rules.blocking_fields(doc_type)
 
     missing = [field for field in required if _is_empty(_field_value(record, field))]
 
+    # A blocking field is checked even when it is not on the mandatory list -
+    # `discharge_approved` is a stop condition without being a form field.
+    missing_blocking = [field for field in blocking
+                        if _is_empty(_field_value(record, field))]
+
     prescriptions = {}
-    missing_blocking: list[str] = []
     if doc_type in ("discharge_report", "doctor_report"):
         prescriptions = check_prescription_completeness(record)
-        missing_blocking = sorted({
+        missing_blocking += sorted({
             f"prescription row {row['sl_no']}: {field}"
-            for row in prescriptions["incomplete_rows"]
-            for field in row["missing_fields"]
+            for row in prescriptions["blocking_rows"]
+            for field in row["blocking_fields"]
         })
 
     missing_optional = [field for field in missing if field not in missing_blocking]
@@ -398,6 +428,7 @@ def check_completeness(record: dict, doc_type: str = "discharge_report") -> dict
     return {
         "doc_type": doc_type,
         "required_fields": required,
+        "blocking_fields": blocking,
         "missing_fields": missing,
         "missing_blocking": missing_blocking,
         "missing_optional": missing_optional,
@@ -416,8 +447,15 @@ def completeness_flags(record: dict, doc_type: str = "discharge_report") -> list
     completeness = check_completeness(record, doc_type)
     flags = [rules.missing_field_flag(field)
              for field in completeness["missing_fields"]]
-    if completeness.get("prescription_completeness", {}).get("incomplete_rows"):
+
+    # `incomplete_prescription_fields` is a hard guardrail, so it is raised only
+    # for the four columns that really block a discharge (spec Table 3). A row
+    # that is only missing its remark is scored like any other mandatory gap.
+    prescriptions = completeness.get("prescription_completeness", {})
+    if prescriptions.get("blocking_rows"):
         flags.append("incomplete_prescription_fields")
+    elif prescriptions.get("incomplete_rows"):
+        flags.append("missing_mandatory_field")
     return flags
 
 

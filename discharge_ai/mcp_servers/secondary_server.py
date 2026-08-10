@@ -70,11 +70,18 @@ DEFAULT_BENCHMARK = {"diagnosis": "Not benchmarked", "readmission_rate_30d": 0.1
                      "average_length_of_stay_days": 3.5, "national_benchmark": 0.13}
 
 
-async def _validate_patient(patient_id: str) -> dict:
-    """Small helper: parse the documents and cross-check them with the EHR."""
-    records = [parse_document(entry["text"], entry["doc_type"])
-               for entry in read_patient_file_texts(patient_id)]
-    record = merge_records(records)
+async def _validate_patient(patient_id: str, record: dict | None = None) -> dict:
+    """
+    Small helper: parse the documents and cross-check them with the EHR.
+
+    A caller that already holds a record passes it in - after a human reviewer
+    corrects a prescription on the HITL dashboard, the documents on disk are no
+    longer what the case should be scored on.
+    """
+    if not record:
+        records = [parse_document(entry["text"], entry["doc_type"])
+                   for entry in read_patient_file_texts(patient_id)]
+        record = merge_records(records)
 
     try:
         async with httpx.AsyncClient(timeout=30) as client:
@@ -100,15 +107,25 @@ async def _validate_patient(patient_id: str) -> dict:
 async def calculate_risk_score(
     patient_id: Annotated[str, "patient id, e.g. P1019"],
     extra_flags: Annotated[str, "comma separated extra risk flags"] = "",
+    record_json: Annotated[
+        str, "the record to score as JSON; empty = read the documents from disk"
+    ] = "",
 ) -> dict:
     """
     Adds the rules.yaml weights of every triggered flag and returns the score,
     the risk level (Low / Medium / High) and the routing recommendation.
+
+    `record_json` is what a reviewer corrected on the HITL dashboard. Scoring it
+    instead of the files on disk is what lets a correction move the score: strike
+    the medicine that contradicts an allergy off the prescription and
+    `allergy_contradiction` stops being counted.
     """
     with SpanTimer(f"risk-{patient_id}", "tool", "calculate_risk_score") as span:
-        span.inputs = {"patient_id": patient_id, "extra_flags": extra_flags}
+        span.inputs = {"patient_id": patient_id, "extra_flags": extra_flags,
+                       "corrected_record": bool(record_json.strip())}
 
-        validated = await _validate_patient(patient_id)
+        record = json.loads(record_json) if record_json.strip() else None
+        validated = await _validate_patient(patient_id, record)
         flags = [issue["flag"] for issue in validated["issues"]]
         flags += validated.get("completeness_flags", [])
         flags += [flag.strip() for flag in extra_flags.split(",") if flag.strip()]
