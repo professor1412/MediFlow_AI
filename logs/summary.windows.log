@@ -1,0 +1,78 @@
+INFO:     127.0.0.1:59002 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59002 - "POST / HTTP/1.1" 200 OK
+Summary A2A request: Write the discharge summary for P1001
+21:59:32 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'patient' ready (194 chars)
+21:59:34 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'medicines' ready (194 chars)
+21:59:35 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'labs' ready (1147 chars)
+21:59:38 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'bill' ready (194 chars)
+21:59:41 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'instructions' ready (194 chars)
+INFO:     127.0.0.1:64064 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64064 - "POST / HTTP/1.1" 200 OK
+Summary A2A request: Write the discharge summary for P1019
+22:20:27 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'patient' ready (345 chars)
+22:20:28 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'medicines' ready (194 chars)
+22:20:30 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'labs' ready (954 chars)
+22:20:32 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+Summary: section 'bill' ready (194 chars)
+22:20:35 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'instructions' ready (650 chars)
+INFO:     127.0.0.1:61721 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61721 - "POST / HTTP/1.1" 200 OK
+Summary A2A request: Write the discharge summary for P1019
+22:21:46 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'patient' ready (343 chars)
+22:21:47 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'medicines' ready (406 chars)
+22:21:49 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'labs' ready (857 chars)
+22:22:02 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'bill' ready (91 chars)
+22:22:03 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+Summary: section 'instructions' ready (579 chars)

@@ -1,0 +1,95 @@
+{
+  "patient_id": "P1016",
+  "patient_name": "Lukas Müller",
+  "generated_at": "2026-12-11T22:24:53",
+  "rules_version": "d637c21f5be6863f7c965f704d6bf222012722a0b0bfb42e42790e70cb807ff3",
+  "missing_fields": [],
+  "missing_blocking": [],
+  "missing_optional": [],
+  "prescription_completeness": {
+    "required_fields": [
+      "sl_no",
+      "medicine_name",
+      "strength",
+      "dosage",
+      "frequency",
+      "route",
+      "period",
+      "remarks",
+      "total_quantity"
+    ],
+    "blocking_fields": [
+      "medicine_name",
+      "strength",
+      "frequency",
+      "route"
+    ],
+    "row_count": 2,
+    "incomplete_rows": [],
+    "blocking_rows": [],
+    "complete": true
+  },
+  "completeness_score": 100.0,
+  "ehr_discrepancies": [
+    {
+      "rule_id": "allergy_contradiction_check",
+      "severity": "Critical",
+      "description": "Prescribed amoxicillin conflicts with the documented Penicillin allergy",
+      "action": "Block discharge",
+      "flag": "allergy_contradiction"
+    }
+  ],
+  "medication_conflicts": [
+    {
+      "rule_id": "allergy_contradiction_check",
+      "severity": "Critical",
+      "description": "Prescribed amoxicillin conflicts with the documented Penicillin allergy",
+      "action": "Block discharge",
+      "flag": "allergy_contradiction"
+    }
+  ],
+  "translation_confidence": 1.0,
+  "risk_level": "High",
+  "risk_score": 8,
+  "risk_flags": [
+    "allergy_contradiction"
+  ],
+  "hitl_hard_guardrails": [
+    "allergy_contradiction"
+  ],
+  "recommendation": "Reject",
+  "recommended_action": "Urgent Attention — Block release",
+  "sla_seconds": 1800,
+  "discharge_blocked": true,
+  "bill_amount": 615,
+  "payment_status": "BEZAHLT",
+  "language": "de",
+  "audit_trail": {
+    "trace_id": "P1016-ea7efea9",
+    "langfuse_url": "https://us.cloud.langfuse.com/traces?search=P1016-ea7efea9"
+  },
+  "medications": [
+    {
+      "sl_no": 1,
+      "medicine_name": "Amoxicillin",
+      "strength": "500 mg",
+      "dosage": "1 Kapsel",
+      "frequency": "TID",
+      "route": "ORAL",
+      "period": "7 Tage",
+      "remarks": "Im Testdatensatz erfasst",
+      "total_quantity": 21
+    },
+    {
+      "sl_no": 2,
+      "medicine_name": "Paracetamol",
+      "strength": "500 mg",
+      "dosage": "1 Tablette",
+      "frequency": "q6h PRN",
+      "route": "ORAL",
+      "period": "3 Tage",
+      "remarks": "Bei Bedarf",
+      "total_quantity": 12
+    }
+  ]
+}

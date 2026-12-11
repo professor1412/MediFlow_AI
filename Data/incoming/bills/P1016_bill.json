@@ -1,0 +1,31 @@
+{
+  "synthetic_test_data": true,
+  "invoice_number": "DEMO-2026-P1016",
+  "patient_id": "P1016",
+  "patient_name": "Lukas Müller",
+  "hospital_name": "St. Marian Regional Medical Center",
+  "billing_date": "2026-11-08",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Stationsaufenthalt",
+      "quantity": 2,
+      "unit_price": 215,
+      "total": 430
+    },
+    {
+      "description": "Laboruntersuchung",
+      "quantity": 1,
+      "unit_price": 65,
+      "total": 65
+    },
+    {
+      "description": "Entlassungsbesprechung",
+      "quantity": 1,
+      "unit_price": 120,
+      "total": 120
+    }
+  ],
+  "total_amount": 615,
+  "payment_status": "BEZAHLT"
+}

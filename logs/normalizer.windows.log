@@ -1,0 +1,79 @@
+INFO:     127.0.0.1:55716 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1001
+Normalizer: 2888 chars, language = en
+MCP Sampling request -> hints=['command-r-plus', 'nova-lite'] 
+model=gemini/gemini-3.1-flash-lite
+21:49:30 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+21:49:30 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+[llm] model 'gemini/gemini-3.1-flash-lite' failed: litellm.APIConnectionError: GeminiException - [Errno 11001] getaddrinfo failed
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:55716 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63996 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1019
+Normalizer: 2655 chars, language = en
+MCP Sampling request -> hints=['command-r-plus', 'nova-lite'] 
+model=gemini/gemini-3.1-flash-lite
+22:20:19 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:20:19 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:20:21 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:63996 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61650 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1019
+Normalizer: 2655 chars, language = en
+MCP Sampling request -> hints=['command-r-plus', 'nova-lite'] 
+model=gemini/gemini-3.1-flash-lite
+22:21:39 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:21:39 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:21:40 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:61650 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62207 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1016
+Normalizer: 1484 chars, language = de
+MCP Sampling request -> hints=['nova-lite'] model=gemini/gemini-3.1-flash-lite
+22:22:16 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:22:16 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:22:20 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:62207 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62358 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1016
+Normalizer: 1484 chars, language = de
+MCP Sampling request -> hints=['nova-lite'] model=gemini/gemini-3.1-flash-lite
+22:23:46 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:23:46 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:23:54 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:62358 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62497 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Normalizer A2A request: P1016
+Normalizer: 1484 chars, language = de
+MCP Sampling request -> hints=['nova-lite'] model=gemini/gemini-3.1-flash-lite
+22:24:49 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:24:49 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:24:52 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+Normalizer: sampling_used=True model=gemini/gemini-3.1-flash-lite 
+confidence=1.0
+Normalizer: expanded 0 abbreviations
+INFO:     127.0.0.1:62497 - "POST / HTTP/1.1" 200 OK

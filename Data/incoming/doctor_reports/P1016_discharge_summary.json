@@ -1,0 +1,56 @@
+{
+  "synthetic_test_data": true,
+  "document_type": "Entlassung aus dem Krankenhaus",
+  "language_of_record": "Deutsch",
+  "patient_id": "P1016",
+  "patient_name": "Lukas Müller",
+  "date_of_birth": "1978-04-05",
+  "gender": "männlich",
+  "age": 48,
+  "address": "Musterweg 4, Beispielstadt",
+  "admission_date": "2026-11-06",
+  "discharge_date": "2026-11-08",
+  "ward": "3A",
+  "bed_no": "14",
+  "service_line": "General Medicine",
+  "attending_physician": "Dr. Alex Demo",
+  "consulting_doctors": "Dr. Casey Demo",
+  "discharge_approved": true,
+  "discharge_approved_by": "Dr. Alex Demo",
+  "discharge_diagnosis": [
+    "Ambulant erworbene Pneumonie (J18.9)"
+  ],
+  "allergies": [
+    "Penicillin (Penicillinallergie dokumentiert)"
+  ],
+  "medications": [
+    {
+      "sl_no": 1,
+      "medicine_name": "Amoxicillin",
+      "strength": "500 mg",
+      "dosage": "1 Kapsel",
+      "frequency": "TID",
+      "route": "ORAL",
+      "period": "7 Tage",
+      "remarks": "Im Testdatensatz erfasst",
+      "total_quantity": 21
+    },
+    {
+      "sl_no": 2,
+      "medicine_name": "Paracetamol",
+      "strength": "500 mg",
+      "dosage": "1 Tablette",
+      "frequency": "q6h PRN",
+      "route": "ORAL",
+      "period": "3 Tage",
+      "remarks": "Bei Bedarf",
+      "total_quantity": 12
+    }
+  ],
+  "follow_up_appointments": [
+    "Nachsorge beim Hausarzt - 2026-11-18"
+  ],
+  "discharge_instructions": [
+    "Die Hinweise zur Entlassung und die Nachsorge wurden dokumentiert."
+  ]
+}

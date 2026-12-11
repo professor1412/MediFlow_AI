@@ -4,11 +4,12 @@ discharge_ai/agents/rag_qa/vector_store.py
 
 The FAISS vector store behind the Agentic RAG agent (spec 2.6).
 
-Documents come from Data/incoming through the MCP Clinical Data Harvester Tool,
-are split with RecursiveCharacterTextSplitter and embedded with AWS Bedrock
-Titan embeddings. The index is saved in data/vector_db/ so it only has to be
-built once.
+Documents come from Data/incoming, are split with RecursiveCharacterTextSplitter,
+and are embedded with the configured model. Each model uses its own index in
+data/vector_db/.
 """
+
+from hashlib import sha256
 
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
@@ -18,10 +19,13 @@ from rich import print as cprint
 from discharge_ai.common.config import VECTOR_DB_DIR
 from discharge_ai.common.documents import list_patient_ids, read_patient_file_texts
 from discharge_ai.common.hitl import read_feedback
-from discharge_ai.common.llm import embedding_model
+from discharge_ai.common.llm import EMBEDDING_MODEL_ID, MODEL_PROVIDER, embedding_model
 from discharge_ai.common.mcp_client import ELICITATION_INBOX, read_elicitation_answer
 
 INDEX_NAME = "discharge_docs"
+if MODEL_PROVIDER == "gemini":
+    model_hash = sha256(EMBEDDING_MODEL_ID.encode()).hexdigest()[:12]
+    INDEX_NAME = f"{INDEX_NAME}_gemini_{model_hash}"
 
 
 def corrections_text(patient_id: str) -> str:
@@ -125,7 +129,7 @@ def build_index(force: bool = False) -> FAISS:
                                 allow_dangerous_deserialization=True)
 
     documents = split_documents(build_documents())
-    cprint(f"[cyan1]RAG:[/cyan1] indexing {len(documents)} chunks with Bedrock embeddings")
+    cprint(f"[cyan1]RAG:[/cyan1] indexing {len(documents)} chunks with {EMBEDDING_MODEL_ID}")
     store = FAISS.from_documents(documents, embeddings)
     store.save_local(str(index_path))
     cprint(f"[green_yellow]RAG: index saved to {index_path}[/green_yellow]")

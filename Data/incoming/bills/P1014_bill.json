@@ -1,0 +1,31 @@
+{
+  "synthetic_test_data": true,
+  "invoice_number": "DEMO-2026-P1014",
+  "patient_id": "P1014",
+  "patient_name": "Lucía Fernández",
+  "hospital_name": "St. Marian Regional Medical Center",
+  "billing_date": "2026-11-06",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Estancia hospitalaria",
+      "quantity": 2,
+      "unit_price": 195,
+      "total": 390
+    },
+    {
+      "description": "Panel de laboratorio",
+      "quantity": 1,
+      "unit_price": 65,
+      "total": 65
+    },
+    {
+      "description": "Revisión de alta",
+      "quantity": 1,
+      "unit_price": 120,
+      "total": 120
+    }
+  ],
+  "total_amount": 575,
+  "payment_status": "PAGADO"
+}

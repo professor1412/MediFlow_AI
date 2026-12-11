@@ -1,0 +1,17 @@
+HOSPITAL BILL
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+
+Patient ID: P1013
+Patient Name: Michael Thompson
+Hospital Name: St. Marian Regional Medical Center
+Billing Date: 2026-11-05
+Invoice Number: DEMO-2026-P1013
+Currency: USD
+Total Amount: 555.00
+Payment Status: UNPAID
+
+LINE ITEMS
+Description | Quantity | Unit Price | Line Total
+Ward stay | 2 | 185.00 | 370.00
+Laboratory panel | 1 | 65.00 | 65.00
+Discharge review | 1 | 120.00 | 120.00

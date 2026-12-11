@@ -1,0 +1,40 @@
+DISCHARGE SUMMARY
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+St. Marian Regional Medical Center
+
+Patient ID: P1018
+Patient Name: Robert Anderson
+Date of Birth: 1970-05-12
+Gender: Male
+Age: 56
+Address: 6 Demo Street, Example City
+Admission Date: 2026-11-08
+Discharge Date: 2026-11-10
+Ward: 3A
+Bed No.: 16
+Service Line: General Medicine
+Attending Physician: Dr. Alex Demo
+Consulting Doctors: Dr. Casey Demo
+Language of Record: English
+Discharge Approved: YES
+
+DISCHARGE DIAGNOSIS
+Type 2 Diabetes Mellitus (E11.9)
+Essential Hypertension (I10)
+
+ALLERGIES
+No known drug allergies
+
+DISCHARGE PRESCRIPTIONS
+No. | Medicine | Strength | Dose | Frequency | Route | Period | Remarks | Qty
+1 | Metformin | 500 mg | 1 tablet | BID | ORAL | 30 days | With meals | 60
+2 | Lisinopril | 10 mg | 1 tablet | QD | ORAL | 30 days | Per reconciled order | 30
+3 | Atorvastatin | 20 mg | 1 tablet | QHS | ORAL | 30 days | At bedtime | 30
+4 | Aspirin | 81 mg | 1 tablet | QD | ORAL | 30 days | Per reconciled order | 30
+
+FOLLOW-UP APPOINTMENT
+Endocrinology review - 2026-11-20
+
+DISCHARGE INSTRUCTIONS
+HbA1c follow-up and a repeat test in three months are documented.
+LDL results were reviewed. The current statin order remains on the reconciled list.

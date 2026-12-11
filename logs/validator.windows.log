@@ -1,0 +1,60 @@
+INFO:     127.0.0.1:50068 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1001 {"record": {"source_format": "text", "language": 
+"en", "patient_id": "P1001", "patient_name": "Alice Johnson", "da
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 0 cross-validation issues (0 critical)
+Validator: risk Low (score 0)
+Validator: auto-approved
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1001_audit_report.json
+INFO:     127.0.0.1:50068 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64023 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1019 {"record": {"source_format": "text", "language": 
+"en", "patient_id": "P1019", "patient_name": "Thomas Wright", "da
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 0 cross-validation issues (0 critical)
+Validator: risk Low (score 0)
+Validator: auto-approved
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1019_audit_report.json
+INFO:     127.0.0.1:64023 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61676 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1019 {"record": {"source_format": "text", "language": 
+"en", "patient_id": "P1019", "patient_name": "Thomas Wright", "da
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 0 cross-validation issues (0 critical)
+Validator: risk Low (score 0)
+Validator: auto-approved
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1019_audit_report.json
+INFO:     127.0.0.1:61676 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62235 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1016 {"record": {"synthetic_test_data": true, 
+"document_type": "Entlassung aus dem Krankenhaus", "language_of_record": 
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 1 cross-validation issues (1 critical)
+Validator: risk High (score 8)
+Validator: HITL review required - discharge blocked
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1016_audit_report.json
+INFO:     127.0.0.1:62235 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62386 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1016 {"record": {"synthetic_test_data": true, 
+"document_type": "Entlassung aus dem Krankenhaus", "language_of_record": 
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 1 cross-validation issues (1 critical)
+Validator: risk High (score 8)
+Validator: HITL review required - discharge blocked
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1016_audit_report.json
+INFO:     127.0.0.1:62386 - "POST / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62523 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+Validator A2A request: P1016 {"record": {"synthetic_test_data": true, 
+"document_type": "Entlassung aus dem Krankenhaus", "language_of_record": 
+Validator: completeness 100.0% elicitation=not_needed
+Validator: 1 cross-validation issues (1 critical)
+Validator: risk High (score 8)
+Validator: HITL review required - discharge blocked
+Validator: report written to 
+C:\Users\Manish\MediFlow_AI\data\output\P1016_audit_report.json
+INFO:     127.0.0.1:62523 - "POST / HTTP/1.1" 200 OK

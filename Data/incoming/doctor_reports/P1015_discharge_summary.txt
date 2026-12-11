@@ -1,0 +1,36 @@
+अस्पताल से छुट्टी का सारांश
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+St. Marian Regional Medical Center
+
+Patient ID: P1015
+Patient Name: Ananya Sharma
+Date of Birth: 1996-11-30
+Gender: महिला
+Age: 29
+Address: परीक्षण मार्ग 3, उदाहरण नगर
+Admission Date: 2026-11-05
+Discharge Date: 2026-11-07
+Ward: 3A
+Bed No.: 13
+Service Line: General Medicine
+Attending Physician: Dr. Alex Demo
+Consulting Doctors: Dr. Casey Demo
+Language of Record: हिन्दी
+Discharge Approved: YES
+
+DISCHARGE DIAGNOSIS
+टाइफाइड बुखार (ICD-10: A01.0)
+
+ALLERGIES
+कोई ज्ञात एलर्जी नहीं
+
+DISCHARGE PRESCRIPTIONS
+No. | Medicine | Strength | Dose | Frequency | Route | Period | Remarks | Qty
+1 | Azithromycin | 500 mg | 1 गोली | QD | ORAL | 7 दिन | अभिलेख में दर्ज | 7
+2 | Paracetamol | 500 mg | 1 गोली | q6h PRN | ORAL | 3 दिन | आवश्यकतानुसार | 12
+
+FOLLOW-UP APPOINTMENT
+प्राथमिक देखभाल में अनुवर्ती भेंट - 2026-11-17
+
+DISCHARGE INSTRUCTIONS
+इस परीक्षण रिकॉर्ड में फॉलो-अप की तारीख और दवा सूची दर्ज है।

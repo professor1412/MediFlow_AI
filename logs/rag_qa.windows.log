@@ -1,0 +1,49 @@
+INFO:     127.0.0.1:56012 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56012 - "POST / HTTP/1.1" 200 OK
+RAG Q&A A2A request: how many patients are there in my data ? P1001
+RAG: indexing 88 chunks with gemini-embedding-001
+RAG: index saved to 
+C:\Users\Manish\MediFlow_AI\data\vector_db\discharge_docs_gemini_f9d438300f59
+21:58:53 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+21:58:53 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+21:58:56 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+21:58:56 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.turn_on_debug()'.
+
+[llm] model 'gemini/gemini-3.1-flash-lite' failed: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+RAG: faithfulness below 0.75 - regenerating
+21:58:59 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+21:58:59 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+21:59:07 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+21:59:07 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+21:59:08 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
+INFO:     127.0.0.1:62284 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62284 - "POST / HTTP/1.1" 200 OK
+RAG Q&A A2A request: What is the payment status of this patient's hospital 
+bill? P1019
+22:22:45 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:22:45 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:     127.0.0.1:62428 - "GET /.well-known/agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62428 - "POST / HTTP/1.1" 200 OK
+RAG Q&A A2A request: What allergy is documented for this patient? P1016
+22:24:02 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:24:02 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:24:05 - LiteLLM:INFO: utils.py:6203 - 
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+22:24:05 - LiteLLM:INFO: vertex_and_google_ai_studio_gemini.py:2472 - Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+22:24:06 - LiteLLM:INFO: utils.py:2666 - Wrapper: Completed Call, calling success_handler
