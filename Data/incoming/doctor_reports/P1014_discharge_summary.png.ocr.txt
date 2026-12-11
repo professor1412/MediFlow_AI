@@ -1,0 +1,36 @@
+RESUMEN DE ALTA
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+St. Marian Regional Medical Center
+
+ID del Paciente: P1014
+Nombre: Lucía Fernández
+Fecha de Nacimiento: 1990-07-19
+Género: Femenino
+Edad: 36
+Dirección: Calle de Prueba 2, Ciudad de Ejemplo
+Fecha de Ingreso: 2026-11-04
+Fecha de Alta: 2026-11-06
+Sala: 3A
+Cama: 12
+Línea de Servicio: General Medicine
+Médico Tratante: Dr. Alex Demo
+Médicos Consultores: Dr. Casey Demo
+Idioma del Registro: Español
+Alta Aprobada: SÍ
+
+DIAGNÓSTICO DE ALTA
+Gastroenteritis no infecciosa (K52.9)
+
+ALERGIAS
+Sin alergias conocidas
+
+RECETAS DE ALTA
+Núm. | Medicamento | Concentración | Dosis | Frecuencia | Vía | Periodo | Observaciones | Cantidad
+1 | Ondansetron | 4 mg | 1 tableta | q8h PRN | ORAL | 2 días | Según necesidad | 6
+2 | Acetaminophen | 500 mg | 1 tableta | q6h PRN | ORAL | 3 días | Según necesidad | 12
+
+CITA DE SEGUIMIENTO
+Revisión con el médico de cabecera - 2026-11-16
+
+INSTRUCCIONES DE ALTA
+Se revisaron las instrucciones y la cita con el paciente de prueba.

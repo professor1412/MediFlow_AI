@@ -1,0 +1,97 @@
+{
+  "patient_id": "P1001",
+  "patient_name": "Alice Johnson",
+  "generated_at": "2026-12-11T21:49:37",
+  "rules_version": "d637c21f5be6863f7c965f704d6bf222012722a0b0bfb42e42790e70cb807ff3",
+  "missing_fields": [],
+  "missing_blocking": [],
+  "missing_optional": [],
+  "prescription_completeness": {
+    "required_fields": [
+      "sl_no",
+      "medicine_name",
+      "strength",
+      "dosage",
+      "frequency",
+      "route",
+      "period",
+      "remarks",
+      "total_quantity"
+    ],
+    "blocking_fields": [
+      "medicine_name",
+      "strength",
+      "frequency",
+      "route"
+    ],
+    "row_count": 4,
+    "incomplete_rows": [],
+    "blocking_rows": [],
+    "complete": true
+  },
+  "completeness_score": 100.0,
+  "ehr_discrepancies": [],
+  "medication_conflicts": [],
+  "translation_confidence": 1.0,
+  "risk_level": "Low",
+  "risk_score": 0,
+  "risk_flags": [],
+  "hitl_hard_guardrails": [],
+  "recommendation": "Approve",
+  "recommended_action": "Approve — Auto-release",
+  "sla_seconds": 60,
+  "discharge_blocked": false,
+  "bill_amount": "2506.36 USD",
+  "payment_status": "PAID",
+  "language": "en",
+  "audit_trail": {
+    "trace_id": "P1001-77668367",
+    "langfuse_url": "https://us.cloud.langfuse.com/traces?search=P1001-77668367"
+  },
+  "medications": [
+    {
+      "sl_no": 1,
+      "medicine_name": "Metformin",
+      "strength": "500 mg",
+      "dosage": "1 tablet",
+      "frequency": "BID",
+      "route": "ORAL",
+      "period": "30 days",
+      "remarks": "With meals",
+      "total_quantity": "60"
+    },
+    {
+      "sl_no": 2,
+      "medicine_name": "Lisinopril",
+      "strength": "10 mg",
+      "dosage": "1 tablet",
+      "frequency": "QD",
+      "route": "ORAL",
+      "period": "30 days",
+      "remarks": "Monitor blood pressure",
+      "total_quantity": "30"
+    },
+    {
+      "sl_no": 3,
+      "medicine_name": "Atorvastatin",
+      "strength": "20 mg",
+      "dosage": "1 tablet",
+      "frequency": "QHS",
+      "route": "ORAL",
+      "period": "30 days",
+      "remarks": "At bedtime",
+      "total_quantity": "30"
+    },
+    {
+      "sl_no": 4,
+      "medicine_name": "Aspirin",
+      "strength": "81 mg",
+      "dosage": "1 tablet",
+      "frequency": "QD",
+      "route": "ORAL",
+      "period": "30 days",
+      "remarks": "Cardioprotective",
+      "total_quantity": "30"
+    }
+  ]
+}

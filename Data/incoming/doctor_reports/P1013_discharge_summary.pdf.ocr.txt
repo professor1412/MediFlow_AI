@@ -1,0 +1,37 @@
+DISCHARGE SUMMARY
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+St. Marian Regional Medical Center
+
+Patient ID: P1013
+Patient Name: Michael Thompson
+Date of Birth: 1985-02-11
+Gender: Male
+Age: 41
+Address: 1 Demo Street, Example City
+Admission Date: 2026-11-03
+Discharge Date: 2026-11-05
+Ward: 3A
+Bed No.: 11
+Service Line: General Surgery
+Attending Physician: Dr. Alex Demo
+Consulting Doctors: Dr. Casey Demo
+Language of Record: English
+Discharge Approved: YES
+
+DISCHARGE DIAGNOSIS
+Acute appendicitis (K35.80)
+
+ALLERGIES
+No known drug allergies
+
+DISCHARGE PRESCRIPTIONS
+No. | Medicine | Strength | Dose | Frequency | Route | Period | Remarks | Qty
+1 | Cefazolin | 1 g | 1 dose | q8h | IV | 2 days | Outpatient infusion recorded | 6
+2 | Acetaminophen | 500 mg | 1 tablet | q6h PRN | ORAL | 3 days | As needed | 12
+3 | Ondansetron | 4 mg | 1 tablet | q8h PRN | ORAL | 2 days | As needed | 6
+
+FOLLOW-UP APPOINTMENT
+General Surgery review - 2026-11-15
+
+DISCHARGE INSTRUCTIONS
+Wound care and follow-up instructions were reviewed for this test case.

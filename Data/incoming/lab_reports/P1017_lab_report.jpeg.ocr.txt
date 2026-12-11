@@ -1,0 +1,13 @@
+RÉSULTATS DE LABORATOIRE - HÔPITAL ST. MARIAN
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+
+Patient ID: P1017
+Patient Name: Camille Laurent
+Vendor Name: Demo Diagnostic Services
+Lab Name: St. Marian Demo Laboratory
+Report Date: 2026-11-08
+
+LABORATORY RESULTS
+Test | Result | Units | Reference Range | Flag
+Sodium | 139 | mmol/L | 135-145 | NORMAL
+Potassium | 4.1 | mmol/L | 3.5-5.1 | NORMAL

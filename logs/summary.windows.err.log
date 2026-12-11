@@ -1,0 +1,1985 @@
+C:\Users\Manish\MediFlow_AI\discharge_ai\common\llm.py:96: UserWarning: [GEMINI_VIA_LITELLM] gemini/gemini-3.1-flash-lite: You are using Gemini via LiteLLM. For better performance, reliability, and access to latest features, consider using Gemini directly through ADK's native Gemini integration. Replace LiteLlm(model='gemini/gemini-3.1-flash-lite') with Gemini(model='gemini-3.1-flash-lite'). Set ADK_SUPPRESS_GEMINI_LITELLM_WARNINGS=true to suppress this warning.
+  return LiteLlm(model=LITELLM_MODEL_ENGLISH, api_key=_gemini_key())
+INFO:discharge_ai.agents.a2a_common:Starting Discharge Summary Generator on http://127.0.0.1:8104
+INFO:     Started server process [15628]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8104 (Press CTRL+C to quit)
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a2961bd0513443628c9d5586e8a0a297
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 53cf7fe9258745d0ae571647cde870eb
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: e6b5d61dba1c425192e7bf354714edad
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ef8444d6b8554e0c9a49ff7445c4672a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 354500e08e1142029358442bd74fd90a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:mcp.client.streamable_http:Received session ID: 2da30211e67541158689acf2f6b176ab
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 1862f08447894c669df2de72b5bccef2
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 5be02eedce724b3d9903500968cea58f
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+ERROR:google_adk.google.adk.workflow._node_runner:Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+ERROR:google_adk.google.adk.runners:Root node discharge_summary_generator failed.
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+    ...<3 lines>...
+    )
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+    ...<3 lines>...
+    )
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node discharge_summary_generator failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 5497, in generate_content_async
+    response = await self.llm_client.acompletion(**completion_args)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\google\adk\models\lite_llm.py", line 1302, in acompletion
+    return await acompletion(
+           ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\chat_completions\dispatch.py", line 130, in acompletion
+    return await _ADISPATCH.arun(
+           ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\rust_bridge\dispatch.py", line 108, in arun
+    return await python(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 3133, in wrapper_async
+    raise e
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\utils.py", line 2891, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\main.py", line 1102, in acompletion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3296, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 3092, in exception_type
+    _map_vertex_exception(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<5 lines>...
+        extra_information=extra_information,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Manish\MediFlow_AI\venv\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 1714, in _map_vertex_exception
+    raise ServiceUnavailableError(
+    ...<3 lines>...
+    )
+litellm.exceptions.ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:mcp.client.streamable_http:Received session ID: 4a13c4ea166f4e6392d5fe659e3fd83d
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 54073bb2922c45e69d0f40f7e3627b33
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 9668db38458142eebb44d7adac242ecb
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini

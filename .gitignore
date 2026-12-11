@@ -7,13 +7,5 @@ __pycache__/
 *.py[cod]
 
 # generated data
-data/output/
-data/reports/
-data/vector_db/
-data/sessions/
-logs/
-.discharge_ai_pids
-langgraph.txt
-MCP_A2A.txt
-problem_statement.md
-rag.txt
+run_all.sh
+un_windows.ps1

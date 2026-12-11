@@ -1,0 +1,31 @@
+{
+  "synthetic_test_data": true,
+  "invoice_number": "DEMO-2026-P1015",
+  "patient_id": "P1015",
+  "patient_name": "Ananya Sharma",
+  "hospital_name": "St. Marian Regional Medical Center",
+  "billing_date": "2026-11-07",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "अस्पताल में ठहराव",
+      "quantity": 2,
+      "unit_price": 16400,
+      "total": 32800
+    },
+    {
+      "description": "प्रयोगशाला जाँच",
+      "quantity": 1,
+      "unit_price": 5200,
+      "total": 5200
+    },
+    {
+      "description": "छुट्टी की समीक्षा",
+      "quantity": 1,
+      "unit_price": 9600,
+      "total": 9600
+    }
+  ],
+  "total_amount": 47600,
+  "payment_status": "भुगतान पूर्ण"
+}

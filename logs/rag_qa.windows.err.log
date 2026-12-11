@@ -1,0 +1,57 @@
+INFO:discharge_ai.agents.a2a_common:Starting Clinical RAG Q&A Agent on http://127.0.0.1:8105
+INFO:     Started server process [13904]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8105 (Press CTRL+C to quit)
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:faiss.loader:Loading faiss with AVX2 support.
+INFO:faiss.loader:Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+INFO:faiss.loader:Loading faiss.
+INFO:faiss.loader:Successfully loaded faiss.
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: e9936b81729a41ecb87f53f57006933a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 1f6005a0acf44753aebff99c253e9ffe
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:mcp.client.streamable_http:Received session ID: 63d03009336a4bb2b42e28702b91c74e
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+21:58:53 - LiteLLM:WARNING: vertex_and_google_ai_studio_gemini.py:316 - DeprecationWarning: `temperature`, `top_p`, and `top_k` continue to function for Gemini 3+ (gemini-3.1-flash-lite) but are planned for removal in a future release. Move sampling guidance into the `system` instructions instead.
+WARNING:LiteLLM:DeprecationWarning: `temperature`, `top_p`, and `top_k` continue to function for Gemini 3+ (gemini-3.1-flash-lite) but are planned for removal in a future release. Move sampling guidance into the `system` instructions instead.
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:LiteLLM:Wrapper: Completed Call, calling success_handler
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: b10121581d41450eb9ba838e24773144
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx2:HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 50b338b315a2419b815bdad0d79acaf3
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:LiteLLM:
+LiteLLM completion() model= gemini-3.1-flash-lite; provider = gemini
+INFO:LiteLLM:Warning: Setting temperature < 1.0 for Gemini 3 models (gemini-3.1-flash-lite) can cause infinite loops, degraded reasoning performance, and failure on complex tasks. Strongly recommended to use temperature = 1.0 (default).
+INFO:LiteLLM:Wrapper: Completed Call, calling success_handler
+INFO:mcp.client.streamable_http:GET stream disconnected, reconnecting in 1000ms...
+INFO:mcp.client.streamable_http:GET stream disconnected, reconnecting in 1000ms...

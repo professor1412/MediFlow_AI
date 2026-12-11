@@ -1,0 +1,164 @@
+INFO:discharge_ai.agents.a2a_common:Starting Clinical Extractor Agent on http://127.0.0.1:8100
+INFO:     Started server process [6652]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: c0533fb6791441b1949b7f8e80e5246e
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 9cdc323fc48e4e9ab58464b8f0ec4015
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: d988741c5c814ffd916643a9906e90f7
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 309ff90f036b4cc78bc326411858cd24
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 531ff37b0de040b1b29a1f98d583db3f
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.
+INFO:google_genai._api_client:Retrying google.genai._api_client.BaseApiClient._async_request_once in 1.34 seconds as it raised ClientOSError: [WinError 1236] The network connection was aborted by the local system.
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 28791742070548efac7817000432f47c
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 0076aa57e009406dbdb185f08b6ee88a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: de2c8b4a5782434e91acc93d75502cb3
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: d000d243f0724f58aef0765c42132f81
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 8a0264143ffd49de9739b5ac9f6b4ce3
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: dee0b59b47ea4bd09396f78de00324af
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 7208cecde4254098856fc2b5f6bcbc17
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ed98efb369274020adb370d5d82be005
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a87d8646a0fa4804aee5df11d993c8b5
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 9ffb1bf1ccf8464681d4f45992b34d28
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: fb25df5ffe2448c6b1ef3d6ed3a47988
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: c27b302fffe74f6cb30795045573dcb1
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a5d8d86297584e6d855e7ee76568b68c
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 33ef0aacd2c044ca8bf0543fe6b1715b
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 01175bcd4e89419cbe4502a0ee91d596
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:google_genai.models:AFC is enabled with max remote calls: 10.

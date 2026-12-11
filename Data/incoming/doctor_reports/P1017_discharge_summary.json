@@ -1,0 +1,56 @@
+{
+  "synthetic_test_data": true,
+  "document_type": "Sortie du patient",
+  "language_of_record": "Français",
+  "patient_id": "P1017",
+  "patient_name": "Camille Laurent",
+  "date_of_birth": "1983-09-23",
+  "gender": "Femme",
+  "age": 43,
+  "address": "5 rue de Démonstration, Ville Exemple",
+  "admission_date": "2026-11-07",
+  "discharge_date": "2026-11-09",
+  "ward": "3A",
+  "bed_no": "15",
+  "service_line": "General Medicine",
+  "attending_physician": "Dr. Alex Demo",
+  "consulting_doctors": "Dr. Casey Demo",
+  "discharge_approved": true,
+  "discharge_approved_by": "Dr. Alex Demo",
+  "discharge_diagnosis": [
+    "Pyélonéphrite aiguë (N10)"
+  ],
+  "allergies": [
+    "Aucune allergie connue"
+  ],
+  "medications": [
+    {
+      "sl_no": 1,
+      "medicine_name": "Ciprofloxacin",
+      "strength": "500 mg",
+      "dosage": "1 comprimé",
+      "frequency": "BID",
+      "route": "ORAL",
+      "period": "7 jours",
+      "remarks": "Inscrit sur l'ordonnance",
+      "total_quantity": 14
+    },
+    {
+      "sl_no": 2,
+      "medicine_name": "Acetaminophen",
+      "strength": "500 mg",
+      "dosage": "1 comprimé",
+      "frequency": "q6h PRN",
+      "route": "ORAL",
+      "period": "3 jours",
+      "remarks": "Si nécessaire",
+      "total_quantity": 12
+    }
+  ],
+  "follow_up_appointments": [
+    "Consultation chez le médecin traitant - 2026-11-19"
+  ],
+  "discharge_instructions": [
+    "L'ordonnance et les consignes de suivi ont été remises pour ce cas fictif."
+  ]
+}

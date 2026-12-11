@@ -14,7 +14,7 @@ StateGraph:
     harvest      : MCP Tool  clinical_data_harvester_tool  (reads the documents)
     load_prompt  : MCP Prompt discharge-extraction-prompt
                    MCP Resource resource://clinical-rules/completeness
-    extract      : Bedrock Nova Lite turns the raw text into a JSON record
+    extract      : the configured model turns raw text into a JSON record
     check        : if the JSON is unusable, retry once, else finish
 """
 
@@ -27,7 +27,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from rich import print as cprint
 
-from discharge_ai.common.llm import llmAWS
+from discharge_ai.common.llm import extraction_model
 from discharge_ai.common.mcp_client import call_mcp_tool, get_mcp_prompt, read_mcp_resource
 from discharge_ai.common.tracing import SpanTimer, trace_id_for
 from discharge_ai.mcp_servers.clinical_logic import (
@@ -97,7 +97,7 @@ async def extract_node(state: ExtractorState) -> dict:
                 "attempts": state.get("attempts", 0) + 1,
                 "messages": [HumanMessage(content="No documents found")]}
 
-    llm = llmAWS(temperature=0.0, max_tokens=3000)
+    llm = extraction_model(temperature=0.0, max_tokens=3000)
 
     raw_documents = "\n\n".join(
         f"--- {doc.get('doc_type')} / {doc.get('file_name')} "

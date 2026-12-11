@@ -1,0 +1,301 @@
+INFO:discharge_ai.agents.a2a_common:Starting Clinical Validation Agent on http://127.0.0.1:8101
+INFO:     Started server process [28276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8101 (Press CTRL+C to quit)
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 97544cc2d0a546fb824820268d4af3b8
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 9e03d205e3ea404f8fc8d953f042aadf
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 2d6aa4949b7144e49b81bb5fa0e0e4c0
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 9e28aa98a58b4962ba0ba5688531bbbc
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 3986f5edb1594ae8a1ab2cf55dc406f8
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 2abcbc400a8e41b982d6d3865c4e3a14
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ff94a2bb73824e598ac72bdc0b70c201
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: db2a76d6c3304a2f895377fab763038c
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 15e97efe72fa41cba2585ca524176206
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 1df484494f344373a1c3c2c0385e2d6a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: bfbe2b08abe34bd388cad8e9b6d30631
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 2fc1d8b2874343fbbf19f95ff1d8720c
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: c5f95fdb19f54b20964484704410c41e
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 38dab650e5f546899656511027613660
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 4142560a280d4859a99308f0425867c6
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 4e1f5c0994d74d5bbca42d0359ee9f59
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: db60105fe54a443d9ccb56313dda1b7e
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a6d236483430410cbe22037302d46f0b
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: c03ecf19a19547db8811725c9b8778ab
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 3fd779e713784cd89d421e62eac3141f
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: a79ca5e5aa474777a1889034e17df101
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: c69c41777f104f428fb0dc71a368d989
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 310ade282a124c409e386d91c4c5096a
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: b057b45bc7a44cb6a4c6c60ac0ebfa04
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 3a5e49cebae342c8a32dbb9a9b1d4642
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 2aa00d9e55a34d0799c948b0aaf4241f
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 46aed5acd3cf4eaf8720d7cb114ac27e
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 22290bc10b734da7829f453aebdba7e9
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 16b90a0a350c4ad98a8c247ac47be8aa
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 96b7399d3c404f21a8500c4fc13b0cd5
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 19013091230142b89d556d3b7fa92955
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 49a8a225965f49ebaa917012076c5f91
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+WARNING:a2a.server.apps.jsonrpc.jsonrpc_app:Deprecated agent card endpoint '/.well-known/agent.json' accessed. Please use '/.well-known/agent-card.json' instead. This endpoint will be removed in a future version.
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 838e28f48ba6489b8353b2e0425b44a1
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: d020ff7fdfcf486eb094099af453b9fb
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 90ac68f05c94437d9ca40c5e7967b9db
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ba91294e83074a4691d366e397d808eb
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: 3f1ed774592442598cb8d7cf09e62c8f
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8201/analyticstools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:mcp.client.streamable_http:Received session ID: ecfab49b0c984bdf95a142f9ed979da8
+INFO:mcp.client.streamable_http:Negotiated protocol version: 2025-11-25
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 202 Accepted"
+INFO:httpx:HTTP Request: GET http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: DELETE http://127.0.0.1:8200/clinicaltools "HTTP/1.1 200 OK"

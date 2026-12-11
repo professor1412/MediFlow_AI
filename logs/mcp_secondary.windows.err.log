@@ -1,0 +1,733 @@
+INFO:     Started server process [21384]
+INFO:     Waiting for application startup.
+[12/11/26 21:42:41] INFO     StreamableHTTP      streamable_http_manager.py:164
+                             session manager                                   
+                             started                                           
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8201 (Press CTRL+C to quit)
+[12/11/26 21:43:39] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             c0533fb6791441b1949                               
+                             b7f8e80e5246e                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             c0533fb6791441b1949b7f8e80e                       
+                             5246e                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 21:49:24] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             d7c3c3a0de6f43c88b5                               
+                             cfd29046b0759                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             d7c3c3a0de6f43c88b5cfd29046                       
+                             b0759                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 21:49:31] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             97544cc2d0a546fb824                               
+                             820268d4af3b8                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             97544cc2d0a546fb824820268d4                       
+                             af3b8                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 21:49:34] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             ff94a2bb73824e598ac                               
+                             72bdc0b70c201                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1001                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/11/26 21:49:35] INFO     Terminating session:        streamable_http.py:831
+                             ff94a2bb73824e598ac72bdc0b7                       
+                             0c201                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 21:58:52] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             1f6005a0acf44753aeb                               
+                             ff99c253e9ffe                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/11/26 21:59:22] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             a2961bd0513443628c9                               
+                             d5586e8a0a297                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             a2961bd0513443628c9d5586e8a                       
+                             0a297                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:04:15] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             1b22831ed4cf4ebaae9                               
+                             f3c835a357118                                     
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             1b22831ed4cf4ebaae9f3c835a3                       
+                             57118                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+                    INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             9d9d07ae01df41d392c                               
+                             841091ff65486                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1001                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1013                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1014                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1015                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1016                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1017                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1018                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1019                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1020                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1021                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1022                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1023                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1024                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             9d9d07ae01df41d392c841091ff                       
+                             65486                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:20:22] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             c5f95fdb19f54b20964                               
+                             484704410c41e                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1019                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             c5f95fdb19f54b2096448470441                       
+                             0c41e                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:21:41] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             c03ecf19a19547db881                               
+                             1725c9b8778ab                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1019                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             c03ecf19a19547db8811725c9b8                       
+                             778ab                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:22:21] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             3a5e49cebae342c8a32                               
+                             dbb9a9b1d4642                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1016                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             3a5e49cebae342c8a32dbb9a9b1                       
+                             d4642                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:23:55] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             19013091230142b89d5                               
+                             56d3b7fa92955                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1016                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             19013091230142b89d556d3b7fa                       
+                             92955                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               
+[12/11/26 22:24:53] INFO     Created new         streamable_http_manager.py:330
+                             transport with                                    
+                             session ID:                                       
+                             3f1ed774592442598cb                               
+                             8d7cf09e62c8f                                     
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     HTTP Request: GET                  _client.py:1740
+                             http://127.0.0.1:8050/ehr/P1016                   
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Terminating session:        streamable_http.py:831
+                             3f1ed774592442598cb8d7cf09e                       
+                             62c8f                                             
+                    ERROR    Error in standalone SSE     streamable_http.py:775
+                             writer                                            
+                             ┌─ Traceback (most recent─┐                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\mcp\server\streama │                       
+                             │ ble_http.py:765 in      │                       
+                             │ standalone_sse_writer   │                       
+                             │                         │                       
+                             │    762 │   │   │   │    │                       
+                             │    763 │   │   │   │    │                       
+                             │    764 │   │   │   │    │                       
+                             │ >  765 │   │   │   │    │                       
+                             │    766 │   │   │   │    │                       
+                             │    767 │   │   │   │    │                       
+                             │    768 │   │   │   │    │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\abc\_streams │                       
+                             │ .py:37 in __anext__     │                       
+                             │                         │                       
+                             │    34 │                 │                       
+                             │    35 │   async def __a │                       
+                             │    36 │   │   try:      │                       
+                             │ >  37 │   │   │   retur │                       
+                             │    38 │   │   except En │                       
+                             │    39 │   │   │   raise │                       
+                             │    40                   │                       
+                             │                         │                       
+                             │ C:\Users\Manish\MediFlo │                       
+                             │ w_AI\venv\Lib\site-pack │                       
+                             │ ages\anyio\streams\memo │                       
+                             │ ry.py:141 in receive    │                       
+                             │                         │                       
+                             │   138 │   │   │   │   r │                       
+                             │   139 │   │   │   excep │                       
+                             │   140 │   │   │   │   i │                       
+                             │ > 141 │   │   │   │   │ │                       
+                             │   142 │   │   │   │   e │                       
+                             │   143 │   │   │   │   │ │                       
+                             │   144                   │                       
+                             └─────────────────────────┘                       
+                             ClosedResourceError                               

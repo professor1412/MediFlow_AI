@@ -1,0 +1,24 @@
+{
+  "synthetic_test_data": true,
+  "patient_id": "P1013",
+  "patient_name": "Michael Thompson",
+  "vendor_name": "Demo Diagnostic Services",
+  "lab_name": "St. Marian Demo Laboratory",
+  "report_date": "2026-11-04",
+  "tests": [
+    {
+      "test": "Sodium",
+      "value": "139",
+      "units": "mmol/L",
+      "reference_range": "135-145",
+      "flag": "NORMAL"
+    },
+    {
+      "test": "Potassium",
+      "value": "4.1",
+      "units": "mmol/L",
+      "reference_range": "3.5-5.1",
+      "flag": "NORMAL"
+    }
+  ]
+}

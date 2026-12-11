@@ -1,0 +1,17 @@
+HOSPITAL BILL
+SYNTHETIC TEST DATA - NOT A REAL PATIENT RECORD
+
+Patient ID: P1018
+Patient Name: Robert Anderson
+Hospital Name: St. Marian Regional Medical Center
+Billing Date: 2026-11-10
+Invoice Number: DEMO-2026-P1018
+Currency: USD
+Total Amount: 655.00
+Payment Status: PAID
+
+LINE ITEMS
+Description | Quantity | Unit Price | Line Total
+Ward stay | 2 | 235.00 | 470.00
+Laboratory panel | 1 | 65.00 | 65.00
+Discharge review | 1 | 120.00 | 120.00
